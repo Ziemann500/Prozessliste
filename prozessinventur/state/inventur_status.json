@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-05-14",
+  "session_2026-05-14": "Datenmodell geklärt (Artikel→Herstellerbezeichnungen→Lieferantenzeilen→Preiszeilen), EK-002/003/008/017/022/033 vertieft oder neu, EK-032/033 angelegt, Glossar erweitert, PDFs aktualisiert",
+  "overall_completion_pct": 36,
+  "overall_status": "in Arbeit",
+  "overall_note": "Prozentwerte sind heuristische Arbeitsstände.",
+  "current_focus": "einkauf",
+  "departments": {
+    "einkauf": {
+      "status": "in Arbeit",
+      "anchor": "Bestellvorschlag",
+      "completion_pct": 72,
+      "mandatory_clusters": [
+        "Bedarf und Entstehung im Bestellvorschlag",
+        "Pruefung, Priorisierung und Mengenfestlegung",
+        "Anfragewesen / RFQ",
+        "Lieferanten- und Herstellerauswahl",
+        "Bestellung / Freigabe / Ausloesung",
+        "Terminverfolgung / Engpass / Fehlteile / Eskalation",
+        "Stammdaten / Preise / Konditionen / Zuordnungslogik",
+        "Reklamationen, Sonderfaelle und Abweichungen"
+      ],
+      "covered_clusters": [
+        "Bedarf und Entstehung im Bestellvorschlag",
+        "Pruefung, Priorisierung und Mengenfestlegung",
+        "Anfragewesen / RFQ",
+        "Lieferanten- und Herstellerauswahl",
+        "Bestellung / Freigabe / Ausloesung",
+        "Terminverfolgung / Engpass / Fehlteile / Eskalation",
+        "Stammdaten / Preise / Konditionen / Zuordnungslogik",
+        "Reklamationen, Sonderfaelle und Abweichungen"
+      ],
+      "process_counts": {
+        "candidate": 8,
+        "described": 25,
+        "validated": 0
+      },
+      "metrics": {
+        "themenabdeckung_pct": 100,
+        "pflichtfeldabdeckung_pct": 55,
+        "schnittstellenabdeckung_pct": 40,
+        "bestaetigungsgrad_pct": 0,
+        "saettigungsgrad_pct": 20
+      },
+      "challenge_rounds_without_new_l2_l3_processes": 0,
+      "critical_terms_unresolved": [
+        "CWA"
+      ],
+      "critical_terms_clarified": [
+        "VPE (vorläufig): in Preiszeile je Beschaffungsalternative — 2026-05-14",
+        "MOQ (vorläufig): in Preiszeile je Beschaffungsalternative — 2026-05-14",
+        "freigegebener Herstellerartikel (vorläufig): Herstellerbezeichnung mit Status freigegeben, Owner Entwicklung — 2026-05-14"
+      ],
+      "open_gaps": [
+        "EK-002 Verteilungsmechanismus unklar",
+        "AB-Abweichungsbehandlung",
+        "Gutschriften-Monitoring fehlt",
+        "Broker-Ausnahmeregelung ungeklaert",
+        "Rahmenbestellung Navision-Abbildung offen",
+        "EOL-Software Name unbekannt",
+        "Bedarfsmeldungsprozess CWA nicht beschrieben"
+      ],
+      "next_questions": [
+        "Zweite Challenge-Runde: Gibt es Prozesse, die nur monatlich oder jaehrlich laufen?",
+        "Wie ist die Rahmenbestellung in Navision abgebildet?"
+      ],
+      "last_session_summary": "Alle 8 Pflichtcluster abgedeckt. 19 Prozesse identifiziert (8 kandidat, 11 beschrieben). Challenge-Runde ergab: Rahmenbestellungen bei Mechanik (50/50 Tranchen, Stornoregelung), Lieferantenbesuche (Linecard-Abgleich), EOL/LTB-Prozess mit eigener Software. Cluster 8: Reklamation via Maengelmeldung (Lager oder Produktion) → Navision-Reklamation → Ersatzlieferung oder Gutschrift + Ruecksendung.",
+      "last_updated": "2026-05-08"
+    },
+    "lager": {
+      "status": "nicht gestartet",
+      "anchor": "Wareneingang und Materialbewegung",
+      "completion_pct": 0,
+      "mandatory_clusters": [
+        "Wareneingang",
+        "Pruefung, Buchung und Klaerfaelle",
+        "Einlagerung und Lagerplatzlogik",
+        "Reservierung, Entnahme, Umlagerung",
+        "Kommissionierung und Bereitstellung",
+        "Rueckgaben, Sperrbestand, Sonderbestaende",
+        "Inventur und Bestandskorrekturen",
+        "Auslagerung, Versand oder interne Uebergabe"
+      ],
+      "covered_clusters": [],
+      "process_counts": {
+        "candidate": 0,
+        "described": 0,
+        "validated": 0
+      },
+      "metrics": {
+        "themenabdeckung_pct": 0,
+        "pflichtfeldabdeckung_pct": 0,
+        "schnittstellenabdeckung_pct": 0,
+        "bestaetigungsgrad_pct": 0,
+        "saettigungsgrad_pct": 0
+      },
+      "challenge_rounds_without_new_l2_l3_processes": 0,
+      "critical_terms_unresolved": [],
+      "open_gaps": [],
+      "next_questions": [],
+      "last_session_summary": "",
+      "last_updated": "2026-05-07"
+    }
+  }
+}
