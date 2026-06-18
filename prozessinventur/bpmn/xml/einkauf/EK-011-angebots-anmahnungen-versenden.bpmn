@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_011" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_011" name="Angebots-Anmahnungen versenden" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_011">
+      <lane id="Lane_Einkauf" name="Einkauf">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>end_wait</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>end_ordered_before</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>gw4</flowNodeRef>
+        <flowNodeRef>end_offer</flowNodeRef>
+        <flowNodeRef>end_ordered</flowNodeRef>
+        <flowNodeRef>t10</flowNodeRef>
+        <flowNodeRef>end_supplier_block</flowNodeRef>
+      </lane>
+      <lane id="Lane_Navision_Anfrage_Routine" name="Navision / Anfrage-Routine">
+        <flowNodeRef>t7</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Offene Anfrage ohne Angebot erreicht Anmahnschwelle">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-001</documentation>
+    </startEvent>
+    <userTask id="t1" name="Offene Anfrage pruefen">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-001</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Anmahnschwelle erreicht?">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-001</documentation>
+    </exclusiveGateway>
+    <endEvent id="end_wait" name="Noch keine Anmahnung">
+      <incoming>f3</incoming>
+      <documentation>Regel-Refs: REG-EK-011-001</documentation>
+    </endEvent>
+    <userTask id="t2" name="Beschaffungsstand pruefen">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-002</documentation>
+    </userTask>
+    <exclusiveGateway id="gw2" name="Bereits eingekauft?">
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-002</documentation>
+    </exclusiveGateway>
+    <endEvent id="end_ordered_before" name="Bereits bestellt">
+      <incoming>f6</incoming>
+      <documentation>Regel-Refs: REG-EK-011-002, REG-EK-011-007</documentation>
+    </endEvent>
+    <userTask id="t3" name="Anmahnart festlegen">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-003, REG-EK-011-004</documentation>
+    </userTask>
+    <exclusiveGateway id="gw3" name="Welche Anmahnart?">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <outgoing>f11</outgoing>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-004</documentation>
+    </exclusiveGateway>
+    <userTask id="t4" name="Telefonisch anmahnen">
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-004</documentation>
+    </userTask>
+    <userTask id="t5" name="Manuelle Mail senden">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-004</documentation>
+    </userTask>
+    <userTask id="t6" name="Sendehaken entfernen">
+      <incoming>f13</incoming>
+      <outgoing>f14</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-005</documentation>
+    </userTask>
+    <serviceTask id="t7" name="Anfragen ohne Sendehaken versenden">
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-005</documentation>
+    </serviceTask>
+    <userTask id="t8" name="Status nachhalten">
+      <incoming>f10</incoming>
+      <incoming>f12</incoming>
+      <incoming>f15</incoming>
+      <outgoing>f16</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-006, REG-EK-011-007</documentation>
+    </userTask>
+    <exclusiveGateway id="gw4" name="Angebot eingetragen, Teil bestellt oder dauerhaft kein Angebot?">
+      <incoming>f16</incoming>
+      <outgoing>f17</outgoing>
+      <outgoing>f18</outgoing>
+      <outgoing>f19</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-006, REG-EK-011-007</documentation>
+    </exclusiveGateway>
+    <endEvent id="end_offer" name="Angebot eingetragen">
+      <incoming>f17</incoming>
+      <documentation>Regel-Refs: REG-EK-011-007</documentation>
+    </endEvent>
+    <endEvent id="end_ordered" name="Teil bestellt">
+      <incoming>f18</incoming>
+      <documentation>Regel-Refs: REG-EK-011-007</documentation>
+    </endEvent>
+    <userTask id="t10" name="Lieferantensperre an EK-022 uebergeben">
+      <incoming>f19</incoming>
+      <outgoing>f20</outgoing>
+      <documentation>Regel-Refs: REG-EK-011-006</documentation>
+    </userTask>
+    <endEvent id="end_supplier_block" name="Lieferantensperre an EK-022 uebergeben">
+      <incoming>f20</incoming>
+      <documentation>Regel-Refs: REG-EK-011-006</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" name="Start">
+      <conditionExpression xsi:type="tFormalExpression">offene Anfrage ist anmahnberechtigt zu pruefen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="gw1" name="Anfrage geprueft">
+      <conditionExpression xsi:type="tFormalExpression">Angebotsstatus bekannt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f3" sourceRef="gw1" targetRef="end_wait" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Anmahnschwelle noch nicht erreicht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="t2" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">fruehestens 5 bis 7 Tage vergangen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="t2" targetRef="gw2" name="Beschaffungsstand bekannt">
+      <conditionExpression xsi:type="tFormalExpression">Einkaufstatus geprueft</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="gw2" targetRef="end_ordered_before" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">es wurde bereits eingekauft</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="gw2" targetRef="t3" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">noch nicht eingekauft</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="t3" targetRef="gw3" name="Anmahnart festgelegt">
+      <conditionExpression xsi:type="tFormalExpression">Kanal gewaehlt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="gw3" targetRef="t4" name="Telefonat">
+      <conditionExpression xsi:type="tFormalExpression">telefonisch anmahnen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="t4" targetRef="t8" name="erledigt">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant angerufen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="gw3" targetRef="t5" name="manuelle Mail">
+      <conditionExpression xsi:type="tFormalExpression">Mail verfassen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f12" sourceRef="t5" targetRef="t8" name="erledigt">
+      <conditionExpression xsi:type="tFormalExpression">Mail versendet</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f13" sourceRef="gw3" targetRef="t6" name="erneuter Versand">
+      <conditionExpression xsi:type="tFormalExpression">urspruengliche Anfrage erneut senden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14" sourceRef="t6" targetRef="t7" name="Sendehaken entfernt">
+      <conditionExpression xsi:type="tFormalExpression">Anfrage fuer Versandfunktion markiert</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="t7" targetRef="t8" name="erledigt">
+      <conditionExpression xsi:type="tFormalExpression">Anfrage erneut versendet</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f16" sourceRef="t8" targetRef="gw4" name="Status bekannt">
+      <conditionExpression xsi:type="tFormalExpression">Angebots- oder Beschaffungsstatus geprueft</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f17" sourceRef="gw4" targetRef="end_offer" name="Angebot eingetragen">
+      <conditionExpression xsi:type="tFormalExpression">Angebot liegt vor und wurde erfasst</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f18" sourceRef="gw4" targetRef="end_ordered" name="Teil bestellt">
+      <conditionExpression xsi:type="tFormalExpression">Angebot ist nicht mehr notwendig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f19" sourceRef="gw4" targetRef="t10" name="dauerhaft kein Angebot">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant wird gesperrt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f20" sourceRef="t10" targetRef="end_supplier_block" name="Uebergabe erfolgt">
+      <conditionExpression xsi:type="tFormalExpression">Lieferantensperre in EK-022 angestossen</conditionExpression>
+    </sequenceFlow>
+  </process>
+</definitions>

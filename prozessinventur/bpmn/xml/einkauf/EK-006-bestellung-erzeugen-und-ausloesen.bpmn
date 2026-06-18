@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_006" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_006" name="Bestellung erzeugen und ausloesen" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_006">
+      <lane id="Lane_Einkaeufer" name="Einkaeufer">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>t6a</flowNodeRef>
+      </lane>
+      <lane id="Lane_Einkaufsleiter" name="Einkaufsleiter">
+        <flowNodeRef>gw4</flowNodeRef>
+      </lane>
+      <lane id="Lane_Einkaufsleiter_Geschaeftsleitung" name="Einkaufsleiter / Geschaeftsleitung">
+        <flowNodeRef>t7</flowNodeRef>
+        <flowNodeRef>end_wait</flowNodeRef>
+      </lane>
+      <lane id="Lane_Geschaeftsleitung" name="Geschaeftsleitung">
+        <flowNodeRef>gw5</flowNodeRef>
+      </lane>
+      <lane id="Lane_Systemroutine" name="Systemroutine">
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Lieferant und Menge festgelegt">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <userTask id="t1" name="Bestellgrundlage pruefen">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-001</documentation>
+    </userTask>
+    <userTask id="t2" name="Erzeugungsweg festlegen">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-002</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Aus Bestellvorschlag erzeugen?">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-002</documentation>
+    </exclusiveGateway>
+    <userTask id="t3" name="Bestellung aus Bestellvorschlag erzeugen">
+      <incoming>f4</incoming>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-003</documentation>
+    </userTask>
+    <userTask id="t4" name="Bestellung manuell anlegen">
+      <incoming>f5</incoming>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-004</documentation>
+    </userTask>
+    <exclusiveGateway id="gw2" name="Liefertermine aufteilen?">
+      <incoming>f6</incoming>
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <outgoing>f9</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-005</documentation>
+    </exclusiveGateway>
+    <userTask id="t5" name="Liefertermine aufteilen">
+      <incoming>f8</incoming>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-005</documentation>
+    </userTask>
+    <userTask id="t6" name="Konditionsdaten pruefen">
+      <incoming>f9</incoming>
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-006</documentation>
+    </userTask>
+    <exclusiveGateway id="gw3" name="Konditionsdaten pflegen?">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+      <outgoing>f14</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-006</documentation>
+    </exclusiveGateway>
+    <userTask id="t6a" name="Konditionsdaten nachpflegen">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-006</documentation>
+    </userTask>
+    <exclusiveGateway id="gw4" name="GL-Freigabe erforderlich?">
+      <incoming>f13</incoming>
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+      <outgoing>f16</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-007</documentation>
+    </exclusiveGateway>
+    <userTask id="t7" name="GL-Freigabe einholen">
+      <incoming>f15</incoming>
+      <outgoing>f17</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-007</documentation>
+    </userTask>
+    <exclusiveGateway id="gw5" name="Freigabe erteilt?">
+      <incoming>f17</incoming>
+      <outgoing>f18</outgoing>
+      <outgoing>f19</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-007</documentation>
+    </exclusiveGateway>
+    <sendTask id="t8" name="Bestellung per Mail versenden">
+      <incoming>f16</incoming>
+      <incoming>f18</incoming>
+      <outgoing>f20</outgoing>
+      <documentation>Regel-Refs: REG-EK-006-008</documentation>
+    </sendTask>
+    <endEvent id="end_ok" name="Bestellung versendet">
+      <incoming>f20</incoming>
+    </endEvent>
+    <endEvent id="end_wait" name="Bestellung wartet auf Freigabe">
+      <incoming>f19</incoming>
+      <documentation>Regel-Refs: REG-EK-006-007</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="gw1" />
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="t3" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">aus Bestellvorschlag erzeugen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="gw1" targetRef="t4" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">manuell anlegen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="t3" targetRef="gw2" />
+    <sequenceFlow id="f7" sourceRef="t4" targetRef="gw2" />
+    <sequenceFlow id="f8" sourceRef="gw2" targetRef="t5" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Liefertermine aufteilen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="gw2" targetRef="t6" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine Terminaufteilung</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="t5" targetRef="t6" />
+    <sequenceFlow id="f11" sourceRef="t6" targetRef="gw3" />
+    <sequenceFlow id="f12" sourceRef="gw3" targetRef="t6a" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Konditionsdaten fehlen oder sind zu pflegen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f13" sourceRef="t6a" targetRef="gw4" />
+    <sequenceFlow id="f14" sourceRef="gw3" targetRef="gw4" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine Pflege notwendig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="gw4" targetRef="t7" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">GL-Freigabe erforderlich</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f16" sourceRef="gw4" targetRef="t8" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine GL-Freigabe erforderlich</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f17" sourceRef="t7" targetRef="gw5" />
+    <sequenceFlow id="f18" sourceRef="gw5" targetRef="t8" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Freigabe erteilt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f19" sourceRef="gw5" targetRef="end_wait" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Freigabe steht aus</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f20" sourceRef="t8" targetRef="end_ok" />
+  </process>
+</definitions>

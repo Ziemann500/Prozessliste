@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-06-15",
+  "purpose": "Status der Anschlussphase Prozessdefinition, Regelinterview und BPMN.",
+  "departments": {
+    "einkauf": {
+      "inventur_completion_pct_reference": 82,
+      "inventur_gate_to_definition": "teilfreigegeben",
+      "gate_reason": "Thomas hat am 2026-06-10 die Teiltransformation freigegeben. EK-020 Lieferantenbewertung bleibt offen; Einkauf ist daher nicht abgeschlossen und nicht 100 Prozent.",
+      "definition_files_prepared": 34,
+      "definition_phase_status": "vorbereitet_nicht_begonnen",
+      "rule_phase_status": "vorbereitet_nicht_begonnen",
+      "bpmn_phase_status": "mw001_ek001_bis_ek007_layout_xml_95_toolimport_bestanden_beschreibungspdfs_erzeugt",
+      "next_best_question_after_gate": "Naechster Schritt: EK-008 Auftragsbestaetigung pflegen fachlich fuer Prozessdefinition und BPMN-Gate vorbereiten. Zu jeder weiteren Zeichnung muss nach PDF-Zeichnung und Optikpruefung ein separates Beschreibungs-PDF aus der Prozessdefinitions-MD erzeugt werden. Dieses PDF muss den fachlichen Ablauf Schritt fuer Schritt so erklaeren, dass ein Dritter den Prozess ohne Interviewkontext versteht. Detailregeldatenbank erst nach Erstellung aller vorgesehenen Zeichnungen ausarbeiten."
+    },
+    "lager": {
+      "inventur_completion_pct_reference": 0,
+      "inventur_gate_to_definition": "gesperrt",
+      "gate_reason": "Lagerinventur noch nicht gestartet bzw. nicht abgeschlossen.",
+      "definition_files_prepared": 0,
+      "definition_phase_status": "nicht_begonnen",
+      "rule_phase_status": "nicht_begonnen",
+      "bpmn_phase_status": "nicht_begonnen"
+    }
+  },
+  "required_commands": {
+    "validate_single_definition": "python scripts/bpmn_from_process_md.py --validate-only <prozessdefinitionsdatei>",
+    "precondition_before_bpmn": "Prozessdefinition fachlich vollstaendig genug; Regeldatei fuer alle Gateways/Entscheidungen mindestens mit Bedingung, Datenbasis, Owner, Ergebnis und Restfragen gefuellt; keine zusaetzliche Freigabe erforderlich, wenn das Prozess- und Regel-Gate bestanden ist; Detailregeldatenbank erst nach Erstellung aller vorgesehenen Zeichnungen ausarbeiten",
+    "generate_single_bpmn_model_xml": "python scripts/bpmn_from_process_md.py <prozessdefinitionsdatei> --out prozessinventur/bpmn/xml/<abteilung>/<prozess-id>.bpmn",
+    "generate_single_bpmn_layout_xml": "python scripts/bpmn_from_process_md.py <prozessdefinitionsdatei> --out prozessinventur/bpmn/layout_xml/<abteilung>/<prozess-id>-layout.bpmn --with-di",
+    "validate_single_bpmn_xml_project_rules": "python scripts/validate_bpmn_xml.py <bpmn-xml-datei>",
+    "validate_layout_optics_95": "python .agents/skills/bpmn-optik-pruefer/scripts/bpmn_visual_static_check.py <layout-xml-datei> --output reports/bpmn-optik/<prozess-id>.visual.json --markdown reports/bpmn-optik/<prozess-id>.visual.md --min-score 9.5",
+    "generate_description_pdf": "python scripts/generate_bpmn_description_pdf.py <prozessdefinitionsdatei> --diagram prozessinventur/bpmn/zeichnungen/<abteilung>/<prozess-id>-layout-95.pdf --out prozessinventur/bpmn/beschreibungen/<abteilung>/<prozess-id>-beschreibung.pdf ; Pflichtinhalt: fachliche Schritt-fuer-Schritt-Beschreibung fuer Dritte plus Zeichnung; Zeichnung und Beschreibung muessen Trigger, Input und Output sichtbar enthalten",
+    "final_bpmn_conformance": "BPMN-2.0-XSD-Pruefung oder erfolgreicher Import in ein BPMN-Werkzeug plus separates Beschreibungs-PDF mit fachlicher Schritt-fuer-Schritt-Beschreibung aus Prozessdefinitions-MD und Zeichnungs-PDF",
+    "validate_phase": "python scripts/validate_process_definition_phase.py --department einkauf"
+  }
+}

@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_MW_001" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_MW_001" name="Planungslauf durchfuehren" isExecutable="false">
+    <laneSet id="LaneSet_Process_MW_001">
+      <lane id="Lane_Materialwirtschaft" name="Materialwirtschaft">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+      <lane id="Lane_Einkaufsleiter_Leiter_Projektierung" name="Einkaufsleiter / Leiter Projektierung">
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>t7</flowNodeRef>
+      </lane>
+      <lane id="Lane_ERP_Verantwortlicher" name="ERP-Verantwortlicher">
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>end_error</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Nachtlicher Planungslauf ist faellig">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <serviceTask id="t1" name="Planungslauf automatisch starten">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+    </serviceTask>
+    <serviceTask id="t2" name="Eingabedaten auswerten">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+    </serviceTask>
+    <businessRuleTask id="t3" name="Bedarf stueckgenau berechnen">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-MW-001-001</documentation>
+    </businessRuleTask>
+    <exclusiveGateway id="gw1" name="Lauf erfolgreich?">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <outgoing>f8</outgoing>
+    </exclusiveGateway>
+    <serviceTask id="t4" name="Bedarfsspalten bereitstellen">
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-MW-001-002</documentation>
+    </serviceTask>
+    <sendTask id="t5" name="Bedarfsergebnis an EK-001 uebergeben">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+    </sendTask>
+    <endEvent id="end_ok" name="Bedarfsergebnis ist verfuegbar">
+      <incoming>f7</incoming>
+    </endEvent>
+    <userTask id="t6" name="Laufstatus kontrollieren">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+    </userTask>
+    <userTask id="t7" name="ERP-Verantwortlichen informieren">
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+    </userTask>
+    <manualTask id="t8" name="Stoerung klaeren oder Wiederanlauf vorbereiten">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+    </manualTask>
+    <endEvent id="end_error" name="Stoerung ist eskaliert">
+      <incoming>f11</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="t3" />
+    <sequenceFlow id="f4" sourceRef="t3" targetRef="gw1" />
+    <sequenceFlow id="f5" sourceRef="gw1" targetRef="t4" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Planungslauf ist erfolgreich durchgelaufen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="t4" targetRef="t5" />
+    <sequenceFlow id="f7" sourceRef="t5" targetRef="end_ok" />
+    <sequenceFlow id="f8" sourceRef="gw1" targetRef="t6" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Planungslauf ist fehlgeschlagen oder nicht gelaufen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="t6" targetRef="t7" />
+    <sequenceFlow id="f10" sourceRef="t7" targetRef="t8" />
+    <sequenceFlow id="f11" sourceRef="t8" targetRef="end_error" />
+  </process>
+</definitions>

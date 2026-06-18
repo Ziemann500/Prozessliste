@@ -1,0 +1,81 @@
+{
+  "score": 7.45,
+  "quality_gate_score": 9.5,
+  "passed_quality_gate": false,
+  "passed_8_gate": false,
+  "hard_caps": [
+    {
+      "max_score": 7.9,
+      "reason": "label_may_not_fit"
+    }
+  ],
+  "summary": {
+    "element_count": 57,
+    "shape_count": 15,
+    "main_shape_count": 12,
+    "edge_count": 11,
+    "canvas_width": 1296.0,
+    "canvas_height": 400.0,
+    "estimated_density": 0.173,
+    "issue_count": 6,
+    "error_count": 1,
+    "warning_count": 5
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von start benötigt geschätzt 4 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "start"
+      ],
+      "penalty": 0.8
+    },
+    {
+      "severity": "warning",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von end_ok benötigt geschätzt 3 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "end_ok"
+      ],
+      "penalty": 0.45
+    },
+    {
+      "severity": "warning",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von end_error benötigt geschätzt 3 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "end_error"
+      ],
+      "penalty": 0.45
+    },
+    {
+      "severity": "warning",
+      "code": "backtracking_edge",
+      "message": "Kante f8 enthält einen deutlichen Rücksprung nach links.",
+      "elements": [
+        "f8"
+      ],
+      "penalty": 0.25
+    },
+    {
+      "severity": "warning",
+      "code": "backtracking_edge",
+      "message": "Kante f10 enthält einen deutlichen Rücksprung nach links.",
+      "elements": [
+        "f10"
+      ],
+      "penalty": 0.25
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f8 läuft wahrscheinlich durch Element t3.",
+      "elements": [
+        "f8",
+        "t3"
+      ],
+      "penalty": 0.35
+    }
+  ]
+}

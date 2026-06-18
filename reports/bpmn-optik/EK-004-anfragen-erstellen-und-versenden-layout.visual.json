@@ -1,0 +1,251 @@
+{
+  "score": 4.75,
+  "quality_gate_score": 9.5,
+  "passed_quality_gate": false,
+  "passed_8_gate": false,
+  "hard_caps": [
+    {
+      "max_score": 7.9,
+      "reason": "label_may_not_fit"
+    },
+    {
+      "max_score": 7.9,
+      "reason": "many_edge_crossings"
+    }
+  ],
+  "summary": {
+    "element_count": 67,
+    "shape_count": 16,
+    "main_shape_count": 14,
+    "edge_count": 15,
+    "canvas_width": 1656.0,
+    "canvas_height": 240.0,
+    "estimated_density": 0.238,
+    "issue_count": 23,
+    "error_count": 3,
+    "warning_count": 20
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von start benötigt geschätzt 4 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "start"
+      ],
+      "penalty": 0.8
+    },
+    {
+      "severity": "warning",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von gw1 benötigt geschätzt 3 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "gw1"
+      ],
+      "penalty": 0.45
+    },
+    {
+      "severity": "warning",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von gw2 benötigt geschätzt 3 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "gw2"
+      ],
+      "penalty": 0.45
+    },
+    {
+      "severity": "error",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von gw3 benötigt geschätzt 4 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "gw3"
+      ],
+      "penalty": 0.8
+    },
+    {
+      "severity": "warning",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von end_ok benötigt geschätzt 3 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "end_ok"
+      ],
+      "penalty": 0.45
+    },
+    {
+      "severity": "error",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von end_frame benötigt geschätzt 4 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "end_frame"
+      ],
+      "penalty": 0.8
+    },
+    {
+      "severity": "warning",
+      "code": "backtracking_edge",
+      "message": "Kante f2 enthält einen deutlichen Rücksprung nach links.",
+      "elements": [
+        "f2"
+      ],
+      "penalty": 0.25
+    },
+    {
+      "severity": "warning",
+      "code": "backtracking_edge",
+      "message": "Kante f7 enthält einen deutlichen Rücksprung nach links.",
+      "elements": [
+        "f7"
+      ],
+      "penalty": 0.25
+    },
+    {
+      "severity": "warning",
+      "code": "backtracking_edge",
+      "message": "Kante f9 enthält einen deutlichen Rücksprung nach links.",
+      "elements": [
+        "f9"
+      ],
+      "penalty": 0.25
+    },
+    {
+      "severity": "warning",
+      "code": "edge_crossing",
+      "message": "Sequenzflüsse f4 und f7 kreuzen sich wahrscheinlich.",
+      "elements": [
+        "f4",
+        "f7"
+      ],
+      "penalty": 0.18
+    },
+    {
+      "severity": "warning",
+      "code": "edge_crossing",
+      "message": "Sequenzflüsse f4 und f9 kreuzen sich wahrscheinlich.",
+      "elements": [
+        "f4",
+        "f9"
+      ],
+      "penalty": 0.18
+    },
+    {
+      "severity": "warning",
+      "code": "edge_crossing",
+      "message": "Sequenzflüsse f4 und f11 kreuzen sich wahrscheinlich.",
+      "elements": [
+        "f4",
+        "f11"
+      ],
+      "penalty": 0.18
+    },
+    {
+      "severity": "warning",
+      "code": "edge_crossing",
+      "message": "Sequenzflüsse f4 und f12 kreuzen sich wahrscheinlich.",
+      "elements": [
+        "f4",
+        "f12"
+      ],
+      "penalty": 0.18
+    },
+    {
+      "severity": "warning",
+      "code": "edge_crossing",
+      "message": "Sequenzflüsse f4 und f15 kreuzen sich wahrscheinlich.",
+      "elements": [
+        "f4",
+        "f15"
+      ],
+      "penalty": 0.18
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element t3.",
+      "elements": [
+        "f4",
+        "t3"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element gw2.",
+      "elements": [
+        "f4",
+        "gw2"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element t4.",
+      "elements": [
+        "f4",
+        "t4"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element t6.",
+      "elements": [
+        "f4",
+        "t6"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element t7.",
+      "elements": [
+        "f4",
+        "t7"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element t8.",
+      "elements": [
+        "f4",
+        "t8"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element end_ok.",
+      "elements": [
+        "f4",
+        "end_ok"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f12 läuft wahrscheinlich durch Element t4.",
+      "elements": [
+        "f12",
+        "t4"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f12 läuft wahrscheinlich durch Element t5.",
+      "elements": [
+        "f12",
+        "t5"
+      ],
+      "penalty": 0.35
+    }
+  ]
+}

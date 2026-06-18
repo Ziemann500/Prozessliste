@@ -1,0 +1,338 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_004" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_004" name="Anfragen erstellen und versenden" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_004">
+      <lane id="Lane_Einkaeufer" name="Einkaeufer">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>gw4</flowNodeRef>
+        <flowNodeRef>t6a</flowNodeRef>
+        <flowNodeRef>t7a</flowNodeRef>
+        <flowNodeRef>end_no_request</flowNodeRef>
+      </lane>
+      <lane id="Lane_Systemroutine" name="Systemroutine">
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>t7</flowNodeRef>
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+      <lane id="Lane_ERP_Verantwortlicher" name="ERP-Verantwortlicher">
+        <flowNodeRef>t7b</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Einkaufsmenge ist festgelegt">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-001, REG-EK-004-002, REG-EK-004-009</documentation>
+    </startEvent>
+    <userTask id="t1" name="Anfragepositionen markieren">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-001, REG-EK-004-002, REG-EK-004-009</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Anfrage erforderlich?">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-001, REG-EK-004-002</documentation>
+    </exclusiveGateway>
+    <serviceTask id="t3" name="Lieferantenteile ermitteln">
+      <incoming>f4</incoming>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-003</documentation>
+    </serviceTask>
+    <exclusiveGateway id="gw2" name="Eindeutiger Herstellerteilbezug vorhanden?">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-003, REG-EK-004-004</documentation>
+    </exclusiveGateway>
+    <serviceTask id="t4" name="Herstelleroptionen ermitteln">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-004</documentation>
+    </serviceTask>
+    <exclusiveGateway id="gw3" name="Brokeranfrage zulaessig oder noetig?">
+      <incoming>f7</incoming>
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+      <outgoing>f12</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-005</documentation>
+    </exclusiveGateway>
+    <userTask id="t5" name="Brokerfall bewerten">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-005</documentation>
+    </userTask>
+    <exclusiveGateway id="gw4" name="Manuelle Einzelanfrage noetig?">
+      <incoming>f11</incoming>
+      <outgoing>f11a</outgoing>
+      <outgoing>f11b</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-011</documentation>
+    </exclusiveGateway>
+    <serviceTask id="t6" name="Excel-Anfragen erzeugen">
+      <incoming>f11b</incoming>
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-006</documentation>
+    </serviceTask>
+    <userTask id="t6a" name="Manuelle Einzelanfrage erstellen">
+      <incoming>f11a</incoming>
+      <outgoing>f13a</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-011</documentation>
+    </userTask>
+    <sendTask id="t7" name="Anfragen per Mail versenden">
+      <incoming>f13</incoming>
+      <incoming>f13a</incoming>
+      <incoming>f14c</incoming>
+      <incoming>f14d</incoming>
+      <outgoing>f14</outgoing>
+      <outgoing>f14a</outgoing>
+      <outgoing>f14b</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-007</documentation>
+    </sendTask>
+    <userTask id="t7a" name="Fehlende Mailadresse eintragen">
+      <incoming>f14a</incoming>
+      <outgoing>f14c</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-007</documentation>
+    </userTask>
+    <userTask id="t7b" name="Mailversandfehler klaeren">
+      <incoming>f14b</incoming>
+      <outgoing>f14d</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-007</documentation>
+    </userTask>
+    <serviceTask id="t8" name="Menge in Anfrage aktualisieren">
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-008</documentation>
+    </serviceTask>
+    <endEvent id="end_ok" name="Anfragen sind versendet">
+      <incoming>f15</incoming>
+    </endEvent>
+    <endEvent id="end_no_request" name="Keine Anfrage erforderlich">
+      <incoming>f3</incoming>
+      <documentation>Regel-Refs: REG-EK-004-002</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="gw1" />
+    <sequenceFlow id="f3" sourceRef="gw1" targetRef="end_no_request" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine Anfrage erforderlich</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="t3" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Anfragehaken gesetzt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="t3" targetRef="gw2" />
+    <sequenceFlow id="f7" sourceRef="gw2" targetRef="gw3" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">eindeutiger Herstellerteilbezug vorhanden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="gw2" targetRef="t4" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">mehrere Herstelleroptionen anzeigen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="t4" targetRef="gw3" />
+    <sequenceFlow id="f10" sourceRef="gw3" targetRef="t5" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Brokerausnahme fachlich zulaessig oder noetig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="t5" targetRef="gw4" />
+    <sequenceFlow id="f11a" sourceRef="gw4" targetRef="t6a" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Kreditor/Broker steht auf "nicht Anfragen" oder manuelle Einzelanfrage sinnvoll</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11b" sourceRef="gw4" targetRef="t6" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">automatische Anfrage moeglich</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f12" sourceRef="gw3" targetRef="t6" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Anfrage nur an erlaubte Lieferantenteile</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f13" sourceRef="t6" targetRef="t7" />
+    <sequenceFlow id="f13a" sourceRef="t6a" targetRef="t7">
+      <conditionExpression xsi:type="tFormalExpression">manuelle Anfrage versenden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14" sourceRef="t7" targetRef="t8" />
+    <sequenceFlow id="f14a" sourceRef="t7" targetRef="t7a" name="Fehler">
+      <conditionExpression xsi:type="tFormalExpression">Mailadresse fehlt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14b" sourceRef="t7" targetRef="t7b" name="Fehler">
+      <conditionExpression xsi:type="tFormalExpression">Mailversandfehler trotz vorhandener Mailadresse</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14c" sourceRef="t7a" targetRef="t7">
+      <conditionExpression xsi:type="tFormalExpression">Mailversand erneut versuchen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14d" sourceRef="t7b" targetRef="t7">
+      <conditionExpression xsi:type="tFormalExpression">Mailversand nach Klaerung erneut versuchen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="t8" targetRef="end_ok" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_EK_004">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_EK_004" bpmnElement="Process_EK_004">
+      <bpmndi:BPMNShape id="Shape_Lane_Einkaeufer" bpmnElement="Lane_Einkaeufer" isHorizontal="true">
+        <dc:Bounds x="30" y="40" width="2700" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Systemroutine" bpmnElement="Lane_Systemroutine" isHorizontal="true">
+        <dc:Bounds x="30" y="300" width="2700" height="330" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_ERP_Verantwortlicher" bpmnElement="Lane_ERP_Verantwortlicher" isHorizontal="true">
+        <dc:Bounds x="30" y="630" width="2700" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="start">
+        <dc:Bounds x="80" y="138" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="15" y="190" width="180" height="56" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t1" bpmnElement="t1">
+        <dc:Bounds x="240" y="110" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw1" bpmnElement="gw1">
+        <dc:Bounds x="520" y="125" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="430" y="195" width="250" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t3" bpmnElement="t3">
+        <dc:Bounds x="700" y="350" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw2" bpmnElement="gw2">
+        <dc:Bounds x="980" y="365" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="868" y="435" width="285" height="56" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t4" bpmnElement="t4">
+        <dc:Bounds x="960" y="520" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw3" bpmnElement="gw3">
+        <dc:Bounds x="1240" y="365" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1110" y="435" width="325" height="64" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t5" bpmnElement="t5">
+        <dc:Bounds x="1220" y="110" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw4" bpmnElement="gw4">
+        <dc:Bounds x="1500" y="125" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1398" y="195" width="265" height="56" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t6" bpmnElement="t6">
+        <dc:Bounds x="1680" y="350" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t6a" bpmnElement="t6a">
+        <dc:Bounds x="1680" y="110" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t7" bpmnElement="t7">
+        <dc:Bounds x="1980" y="350" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t7a" bpmnElement="t7a">
+        <dc:Bounds x="1980" y="110" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t7b" bpmnElement="t7b">
+        <dc:Bounds x="1980" y="700" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t8" bpmnElement="t8">
+        <dc:Bounds x="2280" y="350" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_ok" bpmnElement="end_ok">
+        <dc:Bounds x="2580" y="373" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2470" y="425" width="230" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_no_request" bpmnElement="end_no_request">
+        <dc:Bounds x="560" y="35" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="465" y="85" width="225" height="56" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_f1" bpmnElement="f1">
+        <di:waypoint x="124" y="160" />
+        <di:waypoint x="240" y="157" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f2" bpmnElement="f2">
+        <di:waypoint x="460" y="155" />
+        <di:waypoint x="520" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f3" bpmnElement="f3">
+        <di:waypoint x="557" y="132" />
+        <di:waypoint x="575" y="78" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4" bpmnElement="f4">
+        <di:waypoint x="566" y="169" />
+        <di:waypoint x="761" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f6" bpmnElement="f6">
+        <di:waypoint x="920" y="395" />
+        <di:waypoint x="980" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f7" bpmnElement="f7">
+        <di:waypoint x="1040" y="395" />
+        <di:waypoint x="1240" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f8" bpmnElement="f8">
+        <di:waypoint x="1018" y="417" />
+        <di:waypoint x="1054" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f9" bpmnElement="f9">
+        <di:waypoint x="1123" y="520" />
+        <di:waypoint x="1254" y="409" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f10" bpmnElement="f10">
+        <di:waypoint x="1276" y="371" />
+        <di:waypoint x="1319" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f11" bpmnElement="f11">
+        <di:waypoint x="1440" y="155" />
+        <di:waypoint x="1500" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f11a" bpmnElement="f11a">
+        <di:waypoint x="1560" y="155" />
+        <di:waypoint x="1680" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f11b" bpmnElement="f11b">
+        <di:waypoint x="1546" y="169" />
+        <di:waypoint x="1741" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f12" bpmnElement="f12">
+        <di:waypoint x="1300" y="395" />
+        <di:waypoint x="1680" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f13" bpmnElement="f13">
+        <di:waypoint x="1900" y="395" />
+        <di:waypoint x="1980" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f13a" bpmnElement="f13a">
+        <di:waypoint x="1846" y="200" />
+        <di:waypoint x="2034" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f14" bpmnElement="f14">
+        <di:waypoint x="2200" y="395" />
+        <di:waypoint x="2280" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f14a" bpmnElement="f14a">
+        <di:waypoint x="2090" y="350" />
+        <di:waypoint x="2090" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f14b" bpmnElement="f14b">
+        <di:waypoint x="2090" y="440" />
+        <di:waypoint x="2090" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f14c" bpmnElement="f14c">
+        <di:waypoint x="2090" y="200" />
+        <di:waypoint x="2090" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f14d" bpmnElement="f14d">
+        <di:waypoint x="2090" y="700" />
+        <di:waypoint x="2090" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f15" bpmnElement="f15">
+        <di:waypoint x="2500" y="395" />
+        <di:waypoint x="2580" y="395" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

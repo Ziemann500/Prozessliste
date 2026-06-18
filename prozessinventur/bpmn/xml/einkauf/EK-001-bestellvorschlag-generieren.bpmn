@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_001" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_001" name="Bestellvorschlag aus Planungslauf-Output erzeugen" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_001">
+      <lane id="Lane_Einkauf_Materialwirtschaft" name="Einkauf / Materialwirtschaft">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+        <flowNodeRef>end_skip</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Bestellvorschlag wird geoeffnet oder erzeugt">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <userTask id="t1" name="Bestellvorschlag oeffnen oder erzeugen">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+    </userTask>
+    <serviceTask id="t2" name="Bedarfsergebnis aus Planungslauf uebernehmen">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+    </serviceTask>
+    <businessRuleTask id="t3" name="Vorhandene Bestellvorschlaege pruefen">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-EK-001-001</documentation>
+    </businessRuleTask>
+    <exclusiveGateway id="gw1" name="Bedarf bereits in anderem Bestellvorschlag enthalten?">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-001-001</documentation>
+    </exclusiveGateway>
+    <serviceTask id="t4" name="Bedarf im aktuellen Bestellvorschlag anzeigen">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-001-001</documentation>
+    </serviceTask>
+    <serviceTask id="t5" name="Bedarfsspalten bereitstellen">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-001-002</documentation>
+    </serviceTask>
+    <endEvent id="end_ok" name="Bedarf ist im Bestellvorschlag sichtbar">
+      <incoming>f8</incoming>
+    </endEvent>
+    <endEvent id="end_skip" name="Bedarf wird nicht erneut angezeigt">
+      <incoming>f5</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="t3" />
+    <sequenceFlow id="f4" sourceRef="t3" targetRef="gw1" />
+    <sequenceFlow id="f5" sourceRef="gw1" targetRef="end_skip" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Bedarf ist bereits in anderem Bestellvorschlag enthalten</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="gw1" targetRef="t4" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Bedarf ist noch in keinem anderen Bestellvorschlag enthalten</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="t4" targetRef="t5" />
+    <sequenceFlow id="f8" sourceRef="t5" targetRef="end_ok" />
+  </process>
+</definitions>

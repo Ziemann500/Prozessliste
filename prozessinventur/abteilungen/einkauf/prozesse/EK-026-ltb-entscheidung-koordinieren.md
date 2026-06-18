@@ -5,9 +5,9 @@ ebene: L3
 cluster: EOL & Abkündigung
 prozessname: LTB-Entscheidung koordinieren
 status: beschrieben
-vollstaendigkeit_pct: 70
+vollstaendigkeit_pct: 82
 owner_rolle: Entwicklung (Leitung), Einkauf (Koordination)
-letzte_aktualisierung: 2026-05-09
+letzte_aktualisierung: 2026-06-08
 ---
 
 # LTB-Entscheidung koordinieren
@@ -32,6 +32,7 @@ letzte_aktualisierung: 2026-05-09
 - Input 3: Optionen von Entwicklung: Alternative verfügbar? Redesign möglich?
 
 ## Output
+- Output 4: GL-genehmigte LTB-Menge oder genehmigtes Redesign per Mail kommuniziert
 - Output 1: Entscheidung: Redesign / Alternativartikel / LTB
 - Output 2: LTB-Menge (bei LTB-Entscheid)
 - Output 3: Freigabe durch GL (Mengenmeldung mit GL-Unterschrift oder Genehmigung)
@@ -41,10 +42,14 @@ letzte_aktualisierung: 2026-05-09
 - Beteiligte Rollen: Vertrieb (Einschätzung Kundenbedarf), Einkaufsleiter, GL (Freigabe)
 
 ## Systeme und Daten
+- Prozesskommunikation: in der Regel per Mail
 - Systeme / Masken / Listen: E-Mail / Meeting, Navision (Bedarfsauswertung)
 - Wichtige Datenobjekte / Felder: EOL-Datum, Betroffene Artikelnummern, Stücklisten, geplante Fertigungsmengen
 
 ## Wesentliche Schritte
+0. Neu hinzugekommene EOL-Teile werden der Entwicklung zur Entscheidung ueber LTB-Menge oder Redesign gegeben.
+0. LTB-Menge oder Redesign wird durch die GL genehmigt.
+0. Die Kommunikation / Genehmigung erfolgt in der Regel per Mail.
 1. Entwicklung prüft Optionen: Alternative (anderer Hersteller), Redesign, oder LTB
 2. Bei LTB: Bedarf ermitteln (Entwicklung + Vertrieb + Einkauf gemeinsam)
 3. LTB-Menge wird beschlossen
@@ -52,6 +57,7 @@ letzte_aktualisierung: 2026-05-09
 5. Auftrag an EK-027 oder EK-013 je nach Entscheid
 
 ## Entscheidungen und Regeln
+- Entscheidung: Entwicklung entscheidet ueber LTB-Menge oder Redesign; GL genehmigt LTB-Menge oder Redesign.
 - Entscheidung 1: Welche Option? — liegt bei Entwicklung
 - Entscheidung 2: LTB-Menge — Entwicklung + Vertrieb + Einkauf + GL gemeinsam
 - GL-Freigabe ist Pflicht vor LTB-Bestellung

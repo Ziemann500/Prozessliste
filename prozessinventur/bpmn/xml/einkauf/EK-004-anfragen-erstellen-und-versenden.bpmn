@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_004" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_004" name="Anfragen erstellen und versenden" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_004">
+      <lane id="Lane_Einkaeufer" name="Einkaeufer">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>gw4</flowNodeRef>
+        <flowNodeRef>t6a</flowNodeRef>
+        <flowNodeRef>t7a</flowNodeRef>
+        <flowNodeRef>end_no_request</flowNodeRef>
+      </lane>
+      <lane id="Lane_Systemroutine" name="Systemroutine">
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>t7</flowNodeRef>
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+      <lane id="Lane_ERP_Verantwortlicher" name="ERP-Verantwortlicher">
+        <flowNodeRef>t7b</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Einkaufsmenge ist festgelegt">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-001, REG-EK-004-002, REG-EK-004-009</documentation>
+    </startEvent>
+    <userTask id="t1" name="Anfragepositionen markieren">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-001, REG-EK-004-002, REG-EK-004-009</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Anfrage erforderlich?">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-001, REG-EK-004-002</documentation>
+    </exclusiveGateway>
+    <serviceTask id="t3" name="Lieferantenteile ermitteln">
+      <incoming>f4</incoming>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-003</documentation>
+    </serviceTask>
+    <exclusiveGateway id="gw2" name="Eindeutiger Herstellerteilbezug vorhanden?">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-003, REG-EK-004-004</documentation>
+    </exclusiveGateway>
+    <serviceTask id="t4" name="Herstelleroptionen ermitteln">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-004</documentation>
+    </serviceTask>
+    <exclusiveGateway id="gw3" name="Brokeranfrage zulaessig oder noetig?">
+      <incoming>f7</incoming>
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+      <outgoing>f12</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-005</documentation>
+    </exclusiveGateway>
+    <userTask id="t5" name="Brokerfall bewerten">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-005</documentation>
+    </userTask>
+    <exclusiveGateway id="gw4" name="Manuelle Einzelanfrage noetig?">
+      <incoming>f11</incoming>
+      <outgoing>f11a</outgoing>
+      <outgoing>f11b</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-011</documentation>
+    </exclusiveGateway>
+    <serviceTask id="t6" name="Excel-Anfragen erzeugen">
+      <incoming>f11b</incoming>
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-006</documentation>
+    </serviceTask>
+    <userTask id="t6a" name="Manuelle Einzelanfrage erstellen">
+      <incoming>f11a</incoming>
+      <outgoing>f13a</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-011</documentation>
+    </userTask>
+    <sendTask id="t7" name="Anfragen per Mail versenden">
+      <incoming>f13</incoming>
+      <incoming>f13a</incoming>
+      <incoming>f14c</incoming>
+      <incoming>f14d</incoming>
+      <outgoing>f14</outgoing>
+      <outgoing>f14a</outgoing>
+      <outgoing>f14b</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-007</documentation>
+    </sendTask>
+    <userTask id="t7a" name="Fehlende Mailadresse eintragen">
+      <incoming>f14a</incoming>
+      <outgoing>f14c</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-007</documentation>
+    </userTask>
+    <userTask id="t7b" name="Mailversandfehler klaeren">
+      <incoming>f14b</incoming>
+      <outgoing>f14d</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-007</documentation>
+    </userTask>
+    <serviceTask id="t8" name="Menge in Anfrage aktualisieren">
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+      <documentation>Regel-Refs: REG-EK-004-008</documentation>
+    </serviceTask>
+    <endEvent id="end_ok" name="Anfragen sind versendet">
+      <incoming>f15</incoming>
+    </endEvent>
+    <endEvent id="end_no_request" name="Keine Anfrage erforderlich">
+      <incoming>f3</incoming>
+      <documentation>Regel-Refs: REG-EK-004-002</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="gw1" />
+    <sequenceFlow id="f3" sourceRef="gw1" targetRef="end_no_request" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine Anfrage erforderlich</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="t3" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Anfragehaken gesetzt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="t3" targetRef="gw2" />
+    <sequenceFlow id="f7" sourceRef="gw2" targetRef="gw3" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">eindeutiger Herstellerteilbezug vorhanden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="gw2" targetRef="t4" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">mehrere Herstelleroptionen anzeigen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="t4" targetRef="gw3" />
+    <sequenceFlow id="f10" sourceRef="gw3" targetRef="t5" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Brokerausnahme fachlich zulaessig oder noetig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="t5" targetRef="gw4" />
+    <sequenceFlow id="f11a" sourceRef="gw4" targetRef="t6a" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Kreditor/Broker steht auf "nicht Anfragen" oder manuelle Einzelanfrage sinnvoll</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11b" sourceRef="gw4" targetRef="t6" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">automatische Anfrage moeglich</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f12" sourceRef="gw3" targetRef="t6" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Anfrage nur an erlaubte Lieferantenteile</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f13" sourceRef="t6" targetRef="t7" />
+    <sequenceFlow id="f13a" sourceRef="t6a" targetRef="t7">
+      <conditionExpression xsi:type="tFormalExpression">manuelle Anfrage versenden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14" sourceRef="t7" targetRef="t8" />
+    <sequenceFlow id="f14a" sourceRef="t7" targetRef="t7a" name="Fehler">
+      <conditionExpression xsi:type="tFormalExpression">Mailadresse fehlt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14b" sourceRef="t7" targetRef="t7b" name="Fehler">
+      <conditionExpression xsi:type="tFormalExpression">Mailversandfehler trotz vorhandener Mailadresse</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14c" sourceRef="t7a" targetRef="t7">
+      <conditionExpression xsi:type="tFormalExpression">Mailversand erneut versuchen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14d" sourceRef="t7b" targetRef="t7">
+      <conditionExpression xsi:type="tFormalExpression">Mailversand nach Klaerung erneut versuchen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="t8" targetRef="end_ok" />
+  </process>
+</definitions>

@@ -1,0 +1,305 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_014" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_014" name="Hersteller-Lieferantenmatrix pflegen" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_014">
+      <lane id="Lane_Einkaeufer" name="Einkaeufer">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+        <flowNodeRef>end_no_change</flowNodeRef>
+        <flowNodeRef>end_broker</flowNodeRef>
+        <flowNodeRef>end_removed</flowNodeRef>
+      </lane>
+      <lane id="Lane_Navision_Funktion" name="Navision / Funktion">
+        <flowNodeRef>t7</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Matrixpflege-Anlass liegt vor">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-001</documentation>
+    </startEvent>
+    <userTask id="t1" name="Ausloeser aufnehmen">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-001</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Vertragsdistributor klar?">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-002, REG-EK-014-008</documentation>
+    </exclusiveGateway>
+    <userTask id="t2" name="Herstellerseite pruefen">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-008</documentation>
+    </userTask>
+    <exclusiveGateway id="gw2" name="Welche Matrixwirkung?">
+      <incoming>f3</incoming>
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+      <outgoing>f7</outgoing>
+      <outgoing>f8</outgoing>
+      <outgoing>f9</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-002, REG-EK-014-005, REG-EK-014-006, REG-EK-014-007</documentation>
+    </exclusiveGateway>
+    <userTask id="t3" name="Matrix pflegen">
+      <incoming>f6</incoming>
+      <incoming>f13</incoming>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-003</documentation>
+    </userTask>
+    <userTask id="t4" name="Vollstaendigkeit pruefen">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-004</documentation>
+    </userTask>
+    <exclusiveGateway id="gw3" name="Alle Vertragsdistributoren hinterlegt?">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-004</documentation>
+    </exclusiveGateway>
+    <userTask id="t5" name="Kreditorenkarte Nicht anfragen pflegen">
+      <incoming>f9</incoming>
+      <outgoing>f14</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-007</documentation>
+    </userTask>
+    <userTask id="t6" name="Lieferant aus Matrix entfernen">
+      <incoming>f8</incoming>
+      <outgoing>f15</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-006</documentation>
+    </userTask>
+    <serviceTask id="t7" name="Erweiterung Lieferantenkatalog laeuft woechentlich">
+      <incoming>f15</incoming>
+      <outgoing>f16</outgoing>
+      <documentation>Regel-Refs: REG-EK-014-006</documentation>
+    </serviceTask>
+    <endEvent id="end_ok" name="Vertragsdistributoren hinterlegt">
+      <incoming>f12</incoming>
+      <documentation>Regel-Refs: REG-EK-014-004</documentation>
+    </endEvent>
+    <endEvent id="end_no_change" name="Keine Matrixaenderung erforderlich">
+      <incoming>f7</incoming>
+      <documentation>Regel-Refs: REG-EK-014-002, REG-EK-014-005</documentation>
+    </endEvent>
+    <endEvent id="end_broker" name="Broker nicht automatisch angefragt">
+      <incoming>f14</incoming>
+      <documentation>Regel-Refs: REG-EK-014-007</documentation>
+    </endEvent>
+    <endEvent id="end_removed" name="Entfernung wirkt zeitverzoegert">
+      <incoming>f16</incoming>
+      <documentation>Regel-Refs: REG-EK-014-006</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1">
+      <conditionExpression xsi:type="tFormalExpression">Pruefanlass liegt vor</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="gw1">
+      <conditionExpression xsi:type="tFormalExpression">Lieferanteninformation aufgenommen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f3" sourceRef="gw1" targetRef="gw2" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Vertragsdistributor-Eigenschaft ist eindeutig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="t2" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Vertragsdistributor-Eigenschaft ist unklar</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="t2" targetRef="gw2">
+      <conditionExpression xsi:type="tFormalExpression">Herstellerseite wurde geprueft</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="gw2" targetRef="t3" name="aufnehmen/aendern">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant ist real Vertragsdistributor oder Vertragsdistributor-Beziehung hat sich geaendert</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="gw2" targetRef="end_no_change" name="keine Aenderung">
+      <conditionExpression xsi:type="tFormalExpression">Keine reale Vertragsdistributor-Aenderung oder Lieferantensperre ohne Matrixwirkung</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="gw2" targetRef="t6" name="Entfernung">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant soll nicht mehr als Vertragsdistributor hinterlegt sein</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="gw2" targetRef="t5" name="Broker">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant ist Broker und soll nicht automatisch angefragt werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="t3" targetRef="t4">
+      <conditionExpression xsi:type="tFormalExpression">Matrix wurde gepflegt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="t4" targetRef="gw3">
+      <conditionExpression xsi:type="tFormalExpression">Vollstaendigkeit wurde geprueft</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f12" sourceRef="gw3" targetRef="end_ok" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Alle Vertragsdistributoren zum Hersteller sind hinterlegt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f13" sourceRef="gw3" targetRef="t3" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Weitere Vertragsdistributoren muessen ergaenzt werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14" sourceRef="t5" targetRef="end_broker">
+      <conditionExpression xsi:type="tFormalExpression">Kreditorenkarte ist gepflegt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="t6" targetRef="t7">
+      <conditionExpression xsi:type="tFormalExpression">Matrixentfernung ist umgesetzt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f16" sourceRef="t7" targetRef="end_removed">
+      <conditionExpression xsi:type="tFormalExpression">Automatische Zeilen werden zeitverzoegert bereinigt</conditionExpression>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_EK_014">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_EK_014" bpmnElement="Process_EK_014">
+      <bpmndi:BPMNShape id="Shape_Lane_Einkaeufer" bpmnElement="Lane_Einkaeufer" isHorizontal="true">
+        <dc:Bounds x="40" y="30" width="1460" height="500" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Navision_Funktion" bpmnElement="Lane_Navision_Funktion" isHorizontal="true">
+        <dc:Bounds x="40" y="550" width="1460" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="start">
+        <dc:Bounds x="100" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="60" y="224" width="110" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t1" bpmnElement="t1">
+        <dc:Bounds x="180" y="160" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw1" bpmnElement="gw1">
+        <dc:Bounds x="380" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="340" y="226" width="130" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t2" bpmnElement="t2">
+        <dc:Bounds x="380" y="300" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw2" bpmnElement="gw2">
+        <dc:Bounds x="620" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="580" y="226" width="135" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t3" bpmnElement="t3">
+        <dc:Bounds x="780" y="160" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t4" bpmnElement="t4">
+        <dc:Bounds x="1010" y="160" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw3" bpmnElement="gw3">
+        <dc:Bounds x="1240" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1180" y="226" width="190" height="54" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t5" bpmnElement="t5">
+        <dc:Bounds x="780" y="300" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t6" bpmnElement="t6">
+        <dc:Bounds x="780" y="430" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t7" bpmnElement="t7">
+        <dc:Bounds x="1010" y="585" width="190" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_ok" bpmnElement="end_ok">
+        <dc:Bounds x="1400" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1340" y="224" width="160" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_no_change" bpmnElement="end_no_change">
+        <dc:Bounds x="780" y="62" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="720" y="102" width="160" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_broker" bpmnElement="end_broker">
+        <dc:Bounds x="1010" y="322" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="950" y="366" width="170" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_removed" bpmnElement="end_removed">
+        <dc:Bounds x="1240" y="607" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1180" y="646" width="170" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_f1" bpmnElement="f1">
+        <di:waypoint x="136" y="200" />
+        <di:waypoint x="180" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f2" bpmnElement="f2">
+        <di:waypoint x="340" y="200" />
+        <di:waypoint x="380" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f3" bpmnElement="f3">
+        <di:waypoint x="430" y="200" />
+        <di:waypoint x="620" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4" bpmnElement="f4">
+        <di:waypoint x="405" y="225" />
+        <di:waypoint x="405" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5" bpmnElement="f5">
+        <di:waypoint x="560" y="340" />
+        <di:waypoint x="595" y="340" />
+        <di:waypoint x="595" y="200" />
+        <di:waypoint x="620" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f6" bpmnElement="f6">
+        <di:waypoint x="670" y="200" />
+        <di:waypoint x="780" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f7" bpmnElement="f7">
+        <di:waypoint x="645" y="175" />
+        <di:waypoint x="645" y="80" />
+        <di:waypoint x="780" y="80" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f8" bpmnElement="f8">
+        <di:waypoint x="645" y="225" />
+        <di:waypoint x="645" y="470" />
+        <di:waypoint x="780" y="470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f9" bpmnElement="f9">
+        <di:waypoint x="670" y="200" />
+        <di:waypoint x="710" y="200" />
+        <di:waypoint x="710" y="340" />
+        <di:waypoint x="780" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f10" bpmnElement="f10">
+        <di:waypoint x="960" y="200" />
+        <di:waypoint x="1010" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f11" bpmnElement="f11">
+        <di:waypoint x="1190" y="200" />
+        <di:waypoint x="1240" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f12" bpmnElement="f12">
+        <di:waypoint x="1290" y="200" />
+        <di:waypoint x="1400" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f13" bpmnElement="f13">
+        <di:waypoint x="1265" y="225" />
+        <di:waypoint x="1265" y="270" />
+        <di:waypoint x="760" y="270" />
+        <di:waypoint x="760" y="200" />
+        <di:waypoint x="780" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f14" bpmnElement="f14">
+        <di:waypoint x="960" y="340" />
+        <di:waypoint x="1010" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f15" bpmnElement="f15">
+        <di:waypoint x="960" y="470" />
+        <di:waypoint x="985" y="470" />
+        <di:waypoint x="985" y="625" />
+        <di:waypoint x="1010" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f16" bpmnElement="f16">
+        <di:waypoint x="1200" y="625" />
+        <di:waypoint x="1240" y="625" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

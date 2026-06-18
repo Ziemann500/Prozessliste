@@ -1,0 +1,40 @@
+{
+  "score": 4.5,
+  "quality_gate_score": 9.5,
+  "passed_quality_gate": false,
+  "passed_8_gate": false,
+  "hard_caps": [
+    {
+      "max_score": 6.0,
+      "reason": "missing_di_shapes"
+    }
+  ],
+  "summary": {
+    "element_count": 21,
+    "shape_count": 0,
+    "main_shape_count": 0,
+    "edge_count": 0,
+    "canvas_width": 0.0,
+    "canvas_height": 0.0,
+    "estimated_density": 0.0,
+    "issue_count": 2,
+    "error_count": 1,
+    "warning_count": 1
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "missing_di_shapes",
+      "message": "Keine BPMNShape-Layoutinformationen gefunden.",
+      "elements": [],
+      "penalty": 4.0
+    },
+    {
+      "severity": "warning",
+      "code": "missing_di_edges",
+      "message": "Keine BPMNEdge-Waypoints gefunden oder keine Sequenzflüsse mit DI vorhanden.",
+      "elements": [],
+      "penalty": 1.5
+    }
+  ]
+}

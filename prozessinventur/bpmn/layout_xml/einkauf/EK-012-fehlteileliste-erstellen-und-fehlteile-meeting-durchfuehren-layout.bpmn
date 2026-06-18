@@ -1,0 +1,332 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_012" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_012" name="Fehlteileliste erstellen und Fehlteile-Meeting durchfuehren" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_012">
+      <lane id="Lane_Einkaeuferin" name="Einkaeuferin">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+      </lane>
+      <lane id="Lane_Fehlteilemeeting_Leitungskreis" name="Fehlteilemeeting Leitungskreis">
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+      <lane id="Lane_Einkaeuferin_Einkauf" name="Einkaeuferin / Einkauf">
+        <flowNodeRef>t5</flowNodeRef>
+      </lane>
+      <lane id="Lane_Materialwirtschaft_System" name="Materialwirtschaft / System">
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>end_storno</flowNodeRef>
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>end_zusatz</flowNodeRef>
+      </lane>
+      <lane id="Lane_Einkaufsleiter" name="Einkaufsleiter">
+        <flowNodeRef>t7</flowNodeRef>
+      </lane>
+      <lane id="Lane_Produktion_Projektleitung" name="Produktion / Projektleitung">
+        <flowNodeRef>t9</flowNodeRef>
+        <flowNodeRef>t10</flowNodeRef>
+        <flowNodeRef>t11</flowNodeRef>
+        <flowNodeRef>end_shift</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Woechentlicher Fehlteilezyklus startet">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-001</documentation>
+    </startEvent>
+    <userTask id="t1" name="Fehlteileliste aktualisieren">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-001</documentation>
+    </userTask>
+    <userTask id="t2" name="EK-010-Massnahmen beruecksichtigen">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-002</documentation>
+    </userTask>
+    <userTask id="t3" name="Reservierungswirkung beruecksichtigen">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-004</documentation>
+    </userTask>
+    <userTask id="t4" name="Fehlteile im Meeting bewerten">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-003</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Welche Massnahme ist erforderlich?">
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+      <outgoing>f9</outgoing>
+      <outgoing>f12</outgoing>
+      <outgoing>f16</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-003</documentation>
+    </exclusiveGateway>
+    <userTask id="t5" name="Storno und Neubestellung anstossen">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-005, REG-EK-012-006</documentation>
+    </userTask>
+    <serviceTask id="t6" name="Reservierungslauf kann neu reservieren">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-006</documentation>
+    </serviceTask>
+    <endEvent id="end_storno" name="Reservierung neu moeglich">
+      <incoming>f8</incoming>
+      <documentation>Regel-Refs: REG-EK-012-006</documentation>
+    </endEvent>
+    <userTask id="t7" name="Zusatzbestellung durchfuehren">
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-006, REG-EK-012-008</documentation>
+    </userTask>
+    <serviceTask id="t8" name="Reservierungslauf kann Zusatzmenge reservieren">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-006</documentation>
+    </serviceTask>
+    <endEvent id="end_zusatz" name="Zusatzmenge reservierbar">
+      <incoming>f11</incoming>
+      <documentation>Regel-Refs: REG-EK-012-006</documentation>
+    </endEvent>
+    <userTask id="t9" name="Verschiebung versuchen">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-007</documentation>
+    </userTask>
+    <userTask id="t10" name="Reservierungsposten stornieren">
+      <incoming>f13</incoming>
+      <outgoing>f14</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-005, REG-EK-012-007</documentation>
+    </userTask>
+    <userTask id="t11" name="Verschiebung fortsetzen">
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-007</documentation>
+    </userTask>
+    <endEvent id="end_shift" name="Verschiebung fortsetzbar">
+      <incoming>f15</incoming>
+      <documentation>Regel-Refs: REG-EK-012-007</documentation>
+    </endEvent>
+    <endEvent id="end_ok" name="Massnahmenstand aktualisiert">
+      <incoming>f16</incoming>
+      <documentation>Regel-Refs: REG-EK-012-003</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" name="Start">
+      <conditionExpression xsi:type="tFormalExpression">woechentlicher Zyklus beginnt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" name="Liste bereit">
+      <conditionExpression xsi:type="tFormalExpression">Fehlteileliste aktualisiert</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="t3" name="Massnahmen bekannt">
+      <conditionExpression xsi:type="tFormalExpression">EK-010-Massnahmenstand liegt vor</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f4" sourceRef="t3" targetRef="t4" name="Reservierungswirkung sichtbar">
+      <conditionExpression xsi:type="tFormalExpression">Reservierungslage bewertet</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="t4" targetRef="gw1" name="Bewertung abgeschlossen">
+      <conditionExpression xsi:type="tFormalExpression">Fehlteilelage bewertet</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="gw1" targetRef="t5" name="Storno und Neubestellung">
+      <conditionExpression xsi:type="tFormalExpression">Bestellung soll storniert und neu bestellt werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="t5" targetRef="t6" name="Neubestellung angestossen">
+      <conditionExpression xsi:type="tFormalExpression">neue Versorgungslage entsteht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="t6" targetRef="end_storno" name="Wiederreservierung moeglich">
+      <conditionExpression xsi:type="tFormalExpression">Reservierungslauf kann reservieren</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="gw1" targetRef="t7" name="Zusatzbestellung">
+      <conditionExpression xsi:type="tFormalExpression">Fehlmenge soll zusaetzlich bestellt werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="t7" targetRef="t8" name="Zusatzbestellung angestossen">
+      <conditionExpression xsi:type="tFormalExpression">zusaetzliche Versorgungslage entsteht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="t8" targetRef="end_zusatz" name="Zusatzmenge reservierbar">
+      <conditionExpression xsi:type="tFormalExpression">Reservierungslauf kann Zusatzmenge reservieren</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f12" sourceRef="gw1" targetRef="t9" name="FA/VA verschieben">
+      <conditionExpression xsi:type="tFormalExpression">Fertigungsauftrag oder Verkaufsauftrag soll verschoben werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f13" sourceRef="t9" targetRef="t10" name="Reservierungsposten vorhanden">
+      <conditionExpression xsi:type="tFormalExpression">Verschiebung meldet vorhandene Reservierungsposten</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14" sourceRef="t10" targetRef="t11" name="Reservierungsposten storniert">
+      <conditionExpression xsi:type="tFormalExpression">Reservierung wurde sofort geloescht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="t11" targetRef="end_shift" name="Verschiebung fortsetzbar">
+      <conditionExpression xsi:type="tFormalExpression">Auftrag kann verschoben werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f16" sourceRef="gw1" targetRef="end_ok" name="kein weiterer Handlungsbedarf">
+      <conditionExpression xsi:type="tFormalExpression">Massnahmenstand nur aktualisieren</conditionExpression>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_EK_012">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_EK_012" bpmnElement="Process_EK_012">
+      <bpmndi:BPMNShape id="Shape_Lane_Einkaeuferin" bpmnElement="Lane_Einkaeuferin" isHorizontal="true">
+        <dc:Bounds x="30" y="40" width="2860" height="330" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Fehlteilemeeting_Leitungskreis" bpmnElement="Lane_Fehlteilemeeting_Leitungskreis" isHorizontal="true">
+        <dc:Bounds x="30" y="370" width="2860" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Einkaeuferin_Einkauf" bpmnElement="Lane_Einkaeuferin_Einkauf" isHorizontal="true">
+        <dc:Bounds x="30" y="580" width="2860" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Materialwirtschaft_System" bpmnElement="Lane_Materialwirtschaft_System" isHorizontal="true">
+        <dc:Bounds x="30" y="930" width="2860" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Einkaufsleiter" bpmnElement="Lane_Einkaufsleiter" isHorizontal="true">
+        <dc:Bounds x="30" y="760" width="2860" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Produktion_Projektleitung" bpmnElement="Lane_Produktion_Projektleitung" isHorizontal="true">
+        <dc:Bounds x="30" y="1250" width="2860" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="start">
+        <dc:Bounds x="80" y="178" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="20" y="230" width="190" height="44" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t1" bpmnElement="t1">
+        <dc:Bounds x="220" y="150" width="250" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t2" bpmnElement="t2">
+        <dc:Bounds x="520" y="150" width="270" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t3" bpmnElement="t3">
+        <dc:Bounds x="840" y="150" width="270" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t4" bpmnElement="t4">
+        <dc:Bounds x="1160" y="410" width="250" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw1" bpmnElement="gw1">
+        <dc:Bounds x="1480" y="425" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1340" y="500" width="330" height="52" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t5" bpmnElement="t5">
+        <dc:Bounds x="1640" y="600" width="270" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t6" bpmnElement="t6">
+        <dc:Bounds x="1980" y="950" width="280" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_storno" bpmnElement="end_storno">
+        <dc:Bounds x="2320" y="973" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2215" y="1025" width="255" height="44" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t7" bpmnElement="t7">
+        <dc:Bounds x="1640" y="790" width="270" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t8" bpmnElement="t8">
+        <dc:Bounds x="1980" y="1130" width="280" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_zusatz" bpmnElement="end_zusatz">
+        <dc:Bounds x="2320" y="1153" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2215" y="1205" width="255" height="44" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t9" bpmnElement="t9">
+        <dc:Bounds x="1640" y="1330" width="270" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t10" bpmnElement="t10">
+        <dc:Bounds x="1980" y="1330" width="280" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t11" bpmnElement="t11">
+        <dc:Bounds x="2320" y="1330" width="260" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_shift" bpmnElement="end_shift">
+        <dc:Bounds x="2640" y="1353" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2525" y="1405" width="270" height="44" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_ok" bpmnElement="end_ok">
+        <dc:Bounds x="1800" y="433" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1690" y="485" width="285" height="44" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_f1" bpmnElement="f1">
+        <di:waypoint x="124" y="200" />
+        <di:waypoint x="220" y="198" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f2" bpmnElement="f2">
+        <di:waypoint x="470" y="195" />
+        <di:waypoint x="520" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f3" bpmnElement="f3">
+        <di:waypoint x="790" y="195" />
+        <di:waypoint x="840" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4" bpmnElement="f4">
+        <di:waypoint x="1110" y="195" />
+        <di:waypoint x="1140" y="195" />
+        <di:waypoint x="1140" y="455" />
+        <di:waypoint x="1160" y="455" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5" bpmnElement="f5">
+        <di:waypoint x="1410" y="455" />
+        <di:waypoint x="1480" y="455" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f6" bpmnElement="f6">
+        <di:waypoint x="1510" y="485" />
+        <di:waypoint x="1510" y="645" />
+        <di:waypoint x="1640" y="645" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f7" bpmnElement="f7">
+        <di:waypoint x="1910" y="645" />
+        <di:waypoint x="1930" y="645" />
+        <di:waypoint x="1930" y="995" />
+        <di:waypoint x="1980" y="995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f8" bpmnElement="f8">
+        <di:waypoint x="2260" y="995" />
+        <di:waypoint x="2320" y="995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f9" bpmnElement="f9">
+        <di:waypoint x="1540" y="455" />
+        <di:waypoint x="1580" y="455" />
+        <di:waypoint x="1580" y="835" />
+        <di:waypoint x="1640" y="835" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f10" bpmnElement="f10">
+        <di:waypoint x="1910" y="835" />
+        <di:waypoint x="1960" y="835" />
+        <di:waypoint x="1960" y="1175" />
+        <di:waypoint x="1980" y="1175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f11" bpmnElement="f11">
+        <di:waypoint x="2260" y="1175" />
+        <di:waypoint x="2320" y="1175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f12" bpmnElement="f12">
+        <di:waypoint x="1510" y="485" />
+        <di:waypoint x="1510" y="1375" />
+        <di:waypoint x="1640" y="1375" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f13" bpmnElement="f13">
+        <di:waypoint x="1910" y="1375" />
+        <di:waypoint x="1980" y="1375" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f14" bpmnElement="f14">
+        <di:waypoint x="2260" y="1375" />
+        <di:waypoint x="2320" y="1375" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f15" bpmnElement="f15">
+        <di:waypoint x="2580" y="1375" />
+        <di:waypoint x="2640" y="1375" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f16" bpmnElement="f16">
+        <di:waypoint x="1540" y="455" />
+        <di:waypoint x="1800" y="455" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

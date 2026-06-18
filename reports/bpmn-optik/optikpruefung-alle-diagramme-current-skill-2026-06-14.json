@@ -1,0 +1,142 @@
+[
+  {
+    "code": "MW-001",
+    "bpmn": "prozessinventur/bpmn/layout_xml/einkauf/MW-001-planungslauf-durchfuehren-layout.bpmn",
+    "pdf": "prozessinventur/bpmn/zeichnungen/einkauf/MW-001-planungslauf-durchfuehren-layout-95.pdf",
+    "pdf_exists": true,
+    "static_score": 10.0,
+    "page_score": 9.8,
+    "total_score": 9.8,
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "page_notes": [
+      "breit im Verhaeltnis zur Hoehe"
+    ],
+    "page": {
+      "preview": "reports\\bpmn-optik\\MW-001-planungslauf-durchfuehren-layout.current-skill.a3-preview.png",
+      "diagram_w": 2204.0,
+      "diagram_h": 610.0,
+      "aspect": 3.61,
+      "drawn_w_pct": 1.0,
+      "drawn_h_pct": 0.42
+    }
+  },
+  {
+    "code": "EK-001",
+    "bpmn": "prozessinventur/bpmn/layout_xml/einkauf/EK-001-bestellvorschlag-generieren-layout.bpmn",
+    "pdf": "prozessinventur/bpmn/zeichnungen/einkauf/EK-001-bestellvorschlag-generieren-layout-95.pdf",
+    "pdf_exists": true,
+    "static_score": 10.0,
+    "page_score": 9.8,
+    "total_score": 9.8,
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "page_notes": [
+      "breit im Verhaeltnis zur Hoehe"
+    ],
+    "page": {
+      "preview": "reports\\bpmn-optik\\EK-001-bestellvorschlag-generieren-layout.current-skill.a3-preview.png",
+      "diagram_w": 1924.0,
+      "diagram_h": 547.0,
+      "aspect": 3.52,
+      "drawn_w_pct": 1.0,
+      "drawn_h_pct": 0.431
+    }
+  },
+  {
+    "code": "EK-002",
+    "bpmn": "prozessinventur/bpmn/layout_xml/einkauf/EK-002-bedarfe-verteilen-layout.bpmn",
+    "pdf": "prozessinventur/bpmn/zeichnungen/einkauf/EK-002-bedarfe-verteilen-layout-95.pdf",
+    "pdf_exists": true,
+    "static_score": 10.0,
+    "page_score": 9.8,
+    "total_score": 9.8,
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "page_notes": [
+      "breit im Verhaeltnis zur Hoehe"
+    ],
+    "page": {
+      "preview": "reports\\bpmn-optik\\EK-002-bedarfe-verteilen-layout.current-skill.a3-preview.png",
+      "diagram_w": 1964.0,
+      "diagram_h": 540.0,
+      "aspect": 3.64,
+      "drawn_w_pct": 1.0,
+      "drawn_h_pct": 0.417
+    }
+  },
+  {
+    "code": "EK-003",
+    "bpmn": "prozessinventur/bpmn/layout_xml/einkauf/EK-003-einkaufsmenge-festlegen-layout.bpmn",
+    "pdf": "prozessinventur/bpmn/zeichnungen/einkauf/EK-003-einkaufsmenge-festlegen-layout-95.pdf",
+    "pdf_exists": true,
+    "static_score": 9.85,
+    "page_score": 9.8,
+    "total_score": 9.8,
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "tight_spacing"
+    ],
+    "page_notes": [
+      "breit im Verhaeltnis zur Hoehe"
+    ],
+    "page": {
+      "preview": "reports\\bpmn-optik\\EK-003-einkaufsmenge-festlegen-layout.current-skill.a3-preview.png",
+      "diagram_w": 2144.0,
+      "diagram_h": 560.0,
+      "aspect": 3.83,
+      "drawn_w_pct": 1.0,
+      "drawn_h_pct": 0.396
+    }
+  },
+  {
+    "code": "EK-004",
+    "bpmn": "prozessinventur/bpmn/layout_xml/einkauf/EK-004-anfragen-erstellen-und-versenden-layout.bpmn",
+    "pdf": "prozessinventur/bpmn/zeichnungen/einkauf/EK-004-anfragen-erstellen-und-versenden-layout-95.pdf",
+    "pdf_exists": true,
+    "static_score": 10.0,
+    "page_score": 10.0,
+    "total_score": 10.0,
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "page_notes": [],
+    "page": {
+      "preview": "reports\\bpmn-optik\\EK-004-anfragen-erstellen-und-versenden-layout.current-skill.a3-preview.png",
+      "diagram_w": 2700.0,
+      "diagram_h": 835.0,
+      "aspect": 3.23,
+      "drawn_w_pct": 1.0,
+      "drawn_h_pct": 0.469
+    }
+  },
+  {
+    "code": "PRJ-001",
+    "bpmn": "prozessinventur/bpmn/layout_xml/projekt/PRJ-001-projektablauf-bpmn-layout.bpmn",
+    "pdf": "prozessinventur/bpmn/zeichnungen/projekt/PRJ-001-projektablauf-bpmn-layout-95.pdf",
+    "pdf_exists": true,
+    "static_score": 9.6,
+    "page_score": 9.8,
+    "total_score": 9.6,
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "large_canvas"
+    ],
+    "page_notes": [
+      "breit im Verhaeltnis zur Hoehe"
+    ],
+    "page": {
+      "preview": "reports\\bpmn-optik\\PRJ-001-projektablauf-bpmn-layout.current-skill.a3-preview.png",
+      "diagram_w": 3700.0,
+      "diagram_h": 880.0,
+      "aspect": 4.2,
+      "drawn_w_pct": 1.0,
+      "drawn_h_pct": 0.361
+    }
+  }
+]

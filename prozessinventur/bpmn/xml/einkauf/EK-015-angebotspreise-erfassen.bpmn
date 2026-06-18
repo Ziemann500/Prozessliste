@@ -1,0 +1,198 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_015" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_015" name="Angebotspreise erfassen" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_015">
+      <lane id="Lane_Angebotsbearbeitung_Einkauf" name="Angebotsbearbeitung Einkauf">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>t9</flowNodeRef>
+        <flowNodeRef>gw4</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>t7</flowNodeRef>
+        <flowNodeRef>end_import</flowNodeRef>
+        <flowNodeRef>end_retry</flowNodeRef>
+        <flowNodeRef>end_manual</flowNodeRef>
+        <flowNodeRef>start_alt</flowNodeRef>
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>end_old</flowNodeRef>
+      </lane>
+      <lane id="Lane_Import_Routine_Navision" name="Import-Routine / Navision">
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t4_retry</flowNodeRef>
+      </lane>
+      <lane id="Lane_ERP_Verantwortlicher" name="ERP-Verantwortlicher">
+        <flowNodeRef>t10</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Angebotsantwort liegt vor">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-001</documentation>
+    </startEvent>
+    <userTask id="t1" name="Angebotsantwort entgegennehmen">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-001</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Ruecklaufart?">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <outgoing>f12</outgoing>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-002</documentation>
+    </exclusiveGateway>
+    <userTask id="t3" name="Excel-Datei fuer Import bereitstellen">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-003</documentation>
+    </userTask>
+    <serviceTask id="t4" name="Angebotsdaten importieren und Anfrage schliessen">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-004, REG-EK-015-007</documentation>
+    </serviceTask>
+    <exclusiveGateway id="gw3" name="Import erfolgreich?">
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-004</documentation>
+    </exclusiveGateway>
+    <userTask id="t9" name="Importfehler im Einkauf klaeren">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-004</documentation>
+    </userTask>
+    <exclusiveGateway id="gw4" name="Fehler im Einkauf geloest?">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-004</documentation>
+    </exclusiveGateway>
+    <userTask id="t10" name="Importfehler durch ERP-Verantwortlichen klaeren">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-004</documentation>
+    </userTask>
+    <serviceTask id="t4_retry" name="Import fortsetzen und Anfrage schliessen">
+      <incoming>f9</incoming>
+      <incoming>f11</incoming>
+      <outgoing>f21</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-004, REG-EK-015-007</documentation>
+    </serviceTask>
+    <userTask id="t5" name="Angebot manuell erfassen">
+      <incoming>f12</incoming>
+      <incoming>f13</incoming>
+      <outgoing>f14</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-005</documentation>
+    </userTask>
+    <exclusiveGateway id="gw2" name="Weiterleitung noetig?">
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+      <outgoing>f16</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-006</documentation>
+    </exclusiveGateway>
+    <userTask id="t6" name="Zusatzbedingungen weitergeben">
+      <incoming>f15</incoming>
+      <outgoing>f17</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-006</documentation>
+    </userTask>
+    <userTask id="t7" name="Anfrage nach manueller Erfassung schliessen">
+      <incoming>f16</incoming>
+      <incoming>f17</incoming>
+      <outgoing>f18</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-007</documentation>
+    </userTask>
+    <endEvent id="end_import" name="Anfrage nach Import geschlossen">
+      <incoming>f6</incoming>
+      <documentation>Regel-Refs: REG-EK-015-007</documentation>
+    </endEvent>
+    <endEvent id="end_retry" name="Anfrage nach fortgesetztem Import geschlossen">
+      <incoming>f21</incoming>
+      <documentation>Regel-Refs: REG-EK-015-007</documentation>
+    </endEvent>
+    <endEvent id="end_manual" name="Anfrage nach manueller Erfassung geschlossen">
+      <incoming>f18</incoming>
+      <documentation>Regel-Refs: REG-EK-015-007</documentation>
+    </endEvent>
+    <startEvent id="start_alt" name="Alte Anfrage offen">
+      <outgoing>f19</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-008</documentation>
+    </startEvent>
+    <userTask id="t8" name="Alte Anfragen regelmaessig schliessen">
+      <incoming>f19</incoming>
+      <outgoing>f20</outgoing>
+      <documentation>Regel-Refs: REG-EK-015-008</documentation>
+    </userTask>
+    <endEvent id="end_old" name="Alte Anfrage geschlossen">
+      <incoming>f20</incoming>
+      <documentation>Regel-Refs: REG-EK-015-008</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1">
+      <conditionExpression xsi:type="tFormalExpression">Angebotsantwort liegt vor</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="gw1">
+      <conditionExpression xsi:type="tFormalExpression">Ruecklaufart wird erkannt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f3" sourceRef="gw1" targetRef="t3" name="Excel-Mail">
+      <conditionExpression xsi:type="tFormalExpression">Angebot kommt als Excel-Datei per Mail</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f4" sourceRef="t3" targetRef="t4">
+      <conditionExpression xsi:type="tFormalExpression">Datei liegt fuer Import bereit</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="t4" targetRef="gw3">
+      <conditionExpression xsi:type="tFormalExpression">Import wurde ausgefuehrt oder Fehler ist sichtbar</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="gw3" targetRef="end_import" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Import erfolgreich; Preisdatenbank gepflegt und Anfrage geschlossen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="gw3" targetRef="t9" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Importfehler liegt vor</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="t9" targetRef="gw4">
+      <conditionExpression xsi:type="tFormalExpression">Fehlerklaerung im Einkauf versucht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="gw4" targetRef="t4_retry" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Fehler im Einkauf geloest; Import wird fortgesetzt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="gw4" targetRef="t10" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Einkauf kann Fehler nicht loesen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="t10" targetRef="t4_retry">
+      <conditionExpression xsi:type="tFormalExpression">ERP-Verantwortlicher hat Fehler geloest; Import wird fortgesetzt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f12" sourceRef="gw1" targetRef="t5" name="PDF/Mail ohne Excel">
+      <conditionExpression xsi:type="tFormalExpression">Angebot kommt als PDF-Angebot oder Mail ohne importfaehige Excel-Datei</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f13" sourceRef="gw1" targetRef="t5" name="Telefonpreis">
+      <conditionExpression xsi:type="tFormalExpression">Preis kommt telefonisch</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14" sourceRef="t5" targetRef="gw2">
+      <conditionExpression xsi:type="tFormalExpression">Angebotsdaten sind manuell erfasst</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="gw2" targetRef="t6" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Person, die Angebote eintraegt, haelt Weiterleitung fuer noetig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f16" sourceRef="gw2" targetRef="t7" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine Weiterleitung noetig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f17" sourceRef="t6" targetRef="t7">
+      <conditionExpression xsi:type="tFormalExpression">verantwortlicher Einkaeufer ist informiert</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f18" sourceRef="t7" targetRef="end_manual">
+      <conditionExpression xsi:type="tFormalExpression">Anfrage ist geschlossen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f19" sourceRef="start_alt" targetRef="t8">
+      <conditionExpression xsi:type="tFormalExpression">regelmaessige Kontrolle alter offener Anfragen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f20" sourceRef="t8" targetRef="end_old">
+      <conditionExpression xsi:type="tFormalExpression">alte Anfrage ist geschlossen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f21" sourceRef="t4_retry" targetRef="end_retry">
+      <conditionExpression xsi:type="tFormalExpression">Import ist abgeschlossen und Anfrage ist geschlossen</conditionExpression>
+    </sequenceFlow>
+  </process>
+</definitions>

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_009" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_009" name="AB-Anmahnungen versenden" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_009">
+      <lane id="Lane_Einkaeuferin_AB_Anmahnungen" name="Einkaeuferin AB-Anmahnungen">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>end_follow1</flowNodeRef>
+        <flowNodeRef>end_follow2</flowNodeRef>
+        <flowNodeRef>end_call</flowNodeRef>
+        <flowNodeRef>end_none</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="AB-Anmahnung pruefen">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-009-001</documentation>
+    </startEvent>
+    <userTask id="t1" name="AB-Anmahnroutine manuell starten">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-009-001</documentation>
+    </userTask>
+    <serviceTask id="t2" name="Betroffene Bestellungen finden">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <documentation>Regel-Refs: REG-EK-009-002</documentation>
+    </serviceTask>
+    <exclusiveGateway id="gw1" name="Anmahnfaellige Bestellungen vorhanden?">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-009-002</documentation>
+    </exclusiveGateway>
+    <sendTask id="t3" name="AB-Anmahnungen senden">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-009-003</documentation>
+    </sendTask>
+    <exclusiveGateway id="gw2" name="Lieferant antwortet?">
+      <incoming>f5</incoming>
+      <outgoing>f7</outgoing>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-009-004</documentation>
+    </exclusiveGateway>
+    <sendTask id="t4" name="Weitere AB-Anmahnung senden">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <documentation>Regel-Refs: REG-EK-009-004</documentation>
+    </sendTask>
+    <exclusiveGateway id="gw3" name="Lieferant antwortet nach weiterer Anmahnung?">
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-009-005</documentation>
+    </exclusiveGateway>
+    <userTask id="t5" name="Lieferant anrufen">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+      <documentation>Regel-Refs: REG-EK-009-005</documentation>
+    </userTask>
+    <endEvent id="end_follow1" name="AB / Termin eingegangen">
+      <incoming>f7</incoming>
+      <documentation>Regel-Refs: REG-EK-009-004</documentation>
+    </endEvent>
+    <endEvent id="end_follow2" name="AB / Termin eingegangen">
+      <incoming>f10</incoming>
+      <documentation>Regel-Refs: REG-EK-009-005</documentation>
+    </endEvent>
+    <endEvent id="end_call" name="Lieferant angerufen">
+      <incoming>f12</incoming>
+      <documentation>Regel-Refs: REG-EK-009-005</documentation>
+    </endEvent>
+    <endEvent id="end_none" name="Keine AB-Mahnung erforderlich">
+      <incoming>f6</incoming>
+      <documentation>Regel-Refs: REG-EK-009-002</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="gw1" />
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="t3" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">anmahnfaellige Bestellung vorhanden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="t3" targetRef="gw2" />
+    <sequenceFlow id="f6" sourceRef="gw1" targetRef="end_none" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine anmahnfaellige Bestellung vorhanden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="gw2" targetRef="end_follow1" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">AB / Termin geht ein</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="gw2" targetRef="t4" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant antwortet nicht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="t4" targetRef="gw3" />
+    <sequenceFlow id="f10" sourceRef="gw3" targetRef="end_follow2" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">AB / Termin geht ein</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="gw3" targetRef="t5" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant antwortet weiter nicht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f12" sourceRef="t5" targetRef="end_call" />
+  </process>
+</definitions>

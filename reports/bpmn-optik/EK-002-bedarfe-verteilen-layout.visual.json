@@ -1,0 +1,119 @@
+{
+  "score": 5.82,
+  "quality_gate_score": 9.5,
+  "passed_quality_gate": false,
+  "passed_8_gate": false,
+  "hard_caps": [
+    {
+      "max_score": 7.9,
+      "reason": "label_may_not_fit"
+    }
+  ],
+  "summary": {
+    "element_count": 45,
+    "shape_count": 11,
+    "main_shape_count": 10,
+    "edge_count": 9,
+    "canvas_width": 1656.0,
+    "canvas_height": 80.0,
+    "estimated_density": 0.519,
+    "issue_count": 10,
+    "error_count": 1,
+    "warning_count": 9
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von start benötigt geschätzt 3 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "start"
+      ],
+      "penalty": 0.45
+    },
+    {
+      "severity": "warning",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von t6 benötigt geschätzt 5 Zeilen, verfügbar sind ca. 4.",
+      "elements": [
+        "t6"
+      ],
+      "penalty": 0.45
+    },
+    {
+      "severity": "warning",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von end_ok benötigt geschätzt 3 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "end_ok"
+      ],
+      "penalty": 0.45
+    },
+    {
+      "severity": "error",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von end_absence benötigt geschätzt 4 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "end_absence"
+      ],
+      "penalty": 0.8
+    },
+    {
+      "severity": "warning",
+      "code": "edge_crossing",
+      "message": "Sequenzflüsse f4 und f9 kreuzen sich wahrscheinlich.",
+      "elements": [
+        "f4",
+        "f9"
+      ],
+      "penalty": 0.18
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element t3.",
+      "elements": [
+        "f4",
+        "t3"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element t4.",
+      "elements": [
+        "f4",
+        "t4"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element t5.",
+      "elements": [
+        "f4",
+        "t5"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f9 läuft wahrscheinlich durch Element t6.",
+      "elements": [
+        "f9",
+        "t6"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "high_density",
+      "message": "Diagramm wirkt dicht: Shape-Fläche ca. 52% der nutzbaren Fläche.",
+      "elements": [],
+      "penalty": 0.6
+    }
+  ]
+}

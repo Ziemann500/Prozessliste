@@ -1,0 +1,7 @@
+interface:
+  display_name: "BPMN Optik-Prüfer"
+  short_description: "Prüft BPMN-Diagramme auf Lesbarkeit, Layout, PDF-Seitenwirkung, Linienführung und Qualitäts-Gate >= 9,5/10."
+  brand_color: "#1F6FEB"
+  default_prompt: "Prüfe dieses BPMN-Diagramm optisch inklusive PDF-/Ausgabeseitenwirkung, verbessere nur Layout/DI und gib es erst ab Score >= 9,5/10 frei."
+policy:
+  allow_implicit_invocation: true

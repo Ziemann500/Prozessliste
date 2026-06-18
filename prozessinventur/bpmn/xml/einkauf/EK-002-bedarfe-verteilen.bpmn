@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_002" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_002" name="Bedarfe verteilen" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_002">
+      <lane id="Lane_Einkaufsleiter" name="Einkaufsleiter">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+        <flowNodeRef>end_absence</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Quell-Bestellvorschlag liegt vor">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <userTask id="t1" name="Quell-Bestellvorschlag sichten">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+    </userTask>
+    <userTask id="t2" name="Abwesenheit pruefen">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <documentation>Regel-Refs: REG-EK-002-003</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Einkaeufer abwesend?">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-002-003</documentation>
+    </exclusiveGateway>
+    <businessRuleTask id="t3" name="Verteilung nach Warengruppe und Auslastung festlegen">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-002-001, REG-EK-002-002</documentation>
+    </businessRuleTask>
+    <manualTask id="t4" name="Positionen fuer Einkaufsleiter-Bestellvorschlag kopieren">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-002-001, REG-EK-002-002</documentation>
+    </manualTask>
+    <manualTask id="t5" name="Positionen fuer Einkaeufer-Bestellvorschlag kopieren">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <documentation>Regel-Refs: REG-EK-002-001, REG-EK-002-002</documentation>
+    </manualTask>
+    <manualTask id="t6" name="Gesamte Bearbeitung anderem Einkaeufer zuweisen">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-002-003</documentation>
+    </manualTask>
+    <endEvent id="end_ok" name="Bearbeitungspakete sind verteilt">
+      <incoming>f9</incoming>
+    </endEvent>
+    <endEvent id="end_absence" name="Gesamte Bearbeitung ist zugewiesen">
+      <incoming>f5</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="gw1" />
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="t6" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">ein Einkaeufer ist krank oder abwesend</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="t6" targetRef="end_absence" />
+    <sequenceFlow id="f6" sourceRef="gw1" targetRef="t3" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">beide Einkaeufer sind verfuegbar</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="t3" targetRef="t4" />
+    <sequenceFlow id="f8" sourceRef="t4" targetRef="t5" />
+    <sequenceFlow id="f9" sourceRef="t5" targetRef="end_ok" />
+  </process>
+</definitions>

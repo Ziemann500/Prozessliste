@@ -1,0 +1,101 @@
+{
+  "score": 6.45,
+  "quality_gate_score": 9.5,
+  "passed_quality_gate": false,
+  "passed_8_gate": false,
+  "hard_caps": [
+    {
+      "max_score": 7.9,
+      "reason": "label_may_not_fit"
+    }
+  ],
+  "summary": {
+    "element_count": 67,
+    "shape_count": 17,
+    "main_shape_count": 14,
+    "edge_count": 14,
+    "canvas_width": 1836.0,
+    "canvas_height": 400.0,
+    "estimated_density": 0.14,
+    "issue_count": 8,
+    "error_count": 3,
+    "warning_count": 5
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von start benötigt geschätzt 4 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "start"
+      ],
+      "penalty": 0.8
+    },
+    {
+      "severity": "error",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von end_clarify benötigt geschätzt 4 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "end_clarify"
+      ],
+      "penalty": 0.8
+    },
+    {
+      "severity": "error",
+      "code": "label_may_not_fit",
+      "message": "Beschriftung von end_ok benötigt geschätzt 4 Zeilen, verfügbar sind ca. 2.",
+      "elements": [
+        "end_ok"
+      ],
+      "penalty": 0.8
+    },
+    {
+      "severity": "warning",
+      "code": "backtracking_edge",
+      "message": "Kante f4 enthält einen deutlichen Rücksprung nach links.",
+      "elements": [
+        "f4"
+      ],
+      "penalty": 0.25
+    },
+    {
+      "severity": "warning",
+      "code": "backtracking_edge",
+      "message": "Kante f12 enthält einen deutlichen Rücksprung nach links.",
+      "elements": [
+        "f12"
+      ],
+      "penalty": 0.25
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f4 läuft wahrscheinlich durch Element t2.",
+      "elements": [
+        "f4",
+        "t2"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f10 läuft wahrscheinlich durch Element t5.",
+      "elements": [
+        "f10",
+        "t5"
+      ],
+      "penalty": 0.35
+    },
+    {
+      "severity": "warning",
+      "code": "edge_through_shape",
+      "message": "Kante f13 läuft wahrscheinlich durch Element t7.",
+      "elements": [
+        "f13",
+        "t7"
+      ],
+      "penalty": 0.35
+    }
+  ]
+}

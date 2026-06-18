@@ -1,0 +1,40 @@
+{
+  "score": 9.57,
+  "quality_gate_score": 9.5,
+  "passed_quality_gate": true,
+  "passed_8_gate": true,
+  "hard_caps": [],
+  "summary": {
+    "element_count": 93,
+    "shape_count": 23,
+    "main_shape_count": 20,
+    "edge_count": 21,
+    "canvas_width": 2424.0,
+    "canvas_height": 890.0,
+    "estimated_density": 0.116,
+    "issue_count": 2,
+    "error_count": 0,
+    "warning_count": 2
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "backtracking_edge",
+      "message": "Kante f4 enthält einen deutlichen Rücksprung nach links.",
+      "elements": [
+        "f4"
+      ],
+      "penalty": 0.25
+    },
+    {
+      "severity": "warning",
+      "code": "edge_crossing",
+      "message": "Sequenzflüsse f4 und f14 kreuzen sich wahrscheinlich.",
+      "elements": [
+        "f4",
+        "f14"
+      ],
+      "penalty": 0.18
+    }
+  ]
+}

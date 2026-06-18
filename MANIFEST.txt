@@ -1,0 +1,28 @@
+MANIFEST: interviewer_skills_prozessinventur_v1.zip
+
+Zweck:
+- Installation zweier Interviewer-Skills für Prozessinventur und Prozessaufnahme.
+
+Zielordner:
+- .agents/skills/prozessinventur-interviewer/SKILL.md
+- .agents/skills/prozessaufnahme-interviewer/SKILL.md
+- .claude/skills/prozessinventur-interviewer/SKILL.md
+- .claude/skills/prozessaufnahme-interviewer/SKILL.md
+
+Steuerdateien:
+- AGENTS_INTERVIEWER_SKILLS_ERGAENZUNG.md
+- CLAUDE_INTERVIEWER_SKILLS_ERGAENZUNG.md
+- EIN_PROMPT_FUER_CODEX_DESKTOP.md
+
+Templates:
+- templates/prozessinventurbericht.md
+- templates/prozessaufnahmebericht.md
+
+Codex-Befehle:
+- commands/codex/install_interviewer_skills.md
+- commands/codex/prozessinventur_interview.md
+- commands/codex/prozessaufnahme_interview.md
+
+Skripte:
+- scripts/install_interviewer_skills.py
+- scripts/check_interviewer_skills.py

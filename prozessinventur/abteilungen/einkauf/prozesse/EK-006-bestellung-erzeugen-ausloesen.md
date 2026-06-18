@@ -5,9 +5,9 @@ ebene: L3
 cluster: Bestellung / Freigabe / Auslösung
 prozessname: Bestellung erzeugen und auslösen
 status: beschrieben
-vollstaendigkeit_pct: 70
+vollstaendigkeit_pct: 75
 owner_rolle: Einkäufer / Einkaufsleiter
-letzte_aktualisierung: 2026-05-08
+letzte_aktualisierung: 2026-06-09
 ---
 
 # Bestellung erzeugen und auslösen
@@ -42,7 +42,8 @@ letzte_aktualisierung: 2026-05-08
 ## Systeme und Daten
 - Systeme / Masken / Listen: Navision – Bestellvorschlag, Bestellformular; custom Mail-Routine
 - Wichtige Datenobjekte / Felder: Bestellnummer, Menge, Preis, Liefertermin(e), Lieferant
-- Relevante Stammdaten: Lieferant, Artikel, Preisstaffel
+- Relevante Stammdaten: Lieferant, Artikel, Preisstaffel, kritische Lieferanten-/Konditionsdaten (z. B. Zahlungsbedingungen, Lieferbedingungen, Frachtkosten, Mindestbestellwert)
+- Einkaufsregel Elektronik: Elektronische Bauteile werden grundsaetzlich bei Vertragsdistributoren eingekauft; Brokerbestellungen sind Ausnahme bei hohen Lieferzeiten oder Lieferproblemen (Schnittstelle zu EK-033).
 
 ## Wesentliche Schritte
 1. Im Bestellvorschlag: Positionen nach Lieferant filtern
@@ -60,8 +61,11 @@ letzte_aktualisierung: 2026-05-08
 ## Varianten, Ausnahmen und Fehlerfälle
 - Variante: Manuell angelegt (überwiegend, lt. Thomas) vs. aus Bestellvorschlag erzeugt
 - Variante: Bestellmenge auf mehrere Termine aufgeteilt
+- Variante Elektronik: Brokerbestellung nur bei hohen Lieferzeiten oder Lieferproblemen; Brokerteile werden vor Einlagerung durch Entwicklung geprueft.
 - Ausnahme: GL-Freigabe steht aus → Versand wird verzögert
 - Medienbruch: GL-Freigabe außerhalb Navision, kein Systemnachweis der Genehmigung
+
+Hinweis Stammdatenabweichung: Bei Anlage von Bestellungen beobachtet der Einkauf laufend Zahlungsbedingungen, Lieferbedingungen und Frachtkosten und verhandelt bei Bedarf mit dem Lieferanten. Wenn im Bestellprozess auffaellt, dass kritische Lieferanten-/Konditionsdaten fehlen, z. B. Mindestbestellwert, werden diese im Lieferantenstamm nachgetragen (Schnittstelle zu EK-022). Ein gepflegter Mindestbestellwert ist direkt auf der Bestellung sichtbar.
 
 ## Konkretes Beispiel
 - Referenzfall / Zeitraum: tbd

@@ -1,0 +1,28 @@
+{
+  "score": 9.6,
+  "quality_gate_score": 9.5,
+  "passed_quality_gate": true,
+  "passed_8_gate": true,
+  "hard_caps": [],
+  "summary": {
+    "element_count": 57,
+    "shape_count": 15,
+    "main_shape_count": 12,
+    "edge_count": 11,
+    "canvas_width": 2940.0,
+    "canvas_height": 380.0,
+    "estimated_density": 0.264,
+    "issue_count": 1,
+    "error_count": 0,
+    "warning_count": 1
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "large_canvas",
+      "message": "Diagramm ist sehr groß (2940x380 px).",
+      "elements": [],
+      "penalty": 0.4
+    }
+  ]
+}

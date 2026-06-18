@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_PRJ_001" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_PRJ_001" name="Projektablauf Prozessinventur bis BPMN-Zeichnung" isExecutable="false">
+    <laneSet id="LaneSet_Process_PRJ_001">
+      <lane id="Lane_Thomas_Fachbereich" name="Thomas / Fachbereich">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+      </lane>
+      <lane id="Lane_Codex_Projektlogik" name="Codex / Projektlogik">
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>t7</flowNodeRef>
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>t11</flowNodeRef>
+        <flowNodeRef>t12</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+      <lane id="Lane_BPMN_Optikpruefung" name="BPMN-Optikpruefung">
+        <flowNodeRef>t9</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t10</flowNodeRef>
+        <flowNodeRef>t9b</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Dokumentationsbedarf">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <userTask id="t1" name="Prozesswissen aufnehmen">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+    </userTask>
+    <task id="t2" name="Prozessinventur speichern">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+    </task>
+    <task id="t3" name="Definition und Regeln klaeren">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+    </task>
+    <businessRuleTask id="t4" name="Gate pruefen">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+    </businessRuleTask>
+    <exclusiveGateway id="gw1" name="Prozess und Regeln vollstaendig?">
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+      <outgoing>f7</outgoing>
+    </exclusiveGateway>
+    <userTask id="t5" name="Muss-Fragen klaeren">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+    </userTask>
+    <serviceTask id="t6" name="Modell-XML erzeugen">
+      <incoming>f6</incoming>
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+    </serviceTask>
+    <serviceTask id="t7" name="Modell-XML validieren">
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+    </serviceTask>
+    <serviceTask id="t8" name="Layout-XML erzeugen">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+    </serviceTask>
+    <businessRuleTask id="t9" name="Optik pruefen">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+    </businessRuleTask>
+    <exclusiveGateway id="gw2" name="Optikscore mindestens 9,5?">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <outgoing>f14</outgoing>
+    </exclusiveGateway>
+    <task id="t10" name="Layout verbessern">
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+    </task>
+    <businessRuleTask id="t9b" name="Optik erneut pruefen">
+      <incoming>f15</incoming>
+      <outgoing>f15b</outgoing>
+    </businessRuleTask>
+    <serviceTask id="t11" name="PDF und Berichte erzeugen">
+      <incoming>f13</incoming>
+      <incoming>f15b</incoming>
+      <outgoing>f16</outgoing>
+    </serviceTask>
+    <task id="t12" name="Toolimport oder XSD dokumentieren">
+      <incoming>f16</incoming>
+      <outgoing>f17</outgoing>
+    </task>
+    <endEvent id="end_ok" name="Gepruefte Artefakte liegen vor">
+      <incoming>f17</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="t3" />
+    <sequenceFlow id="f4" sourceRef="t3" targetRef="t4" />
+    <sequenceFlow id="f5" sourceRef="t4" targetRef="gw1" />
+    <sequenceFlow id="f6" sourceRef="gw1" targetRef="t6" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Prozess und Regeln vollstaendig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="gw1" targetRef="t5" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">zentrale Muss-Frage offen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="t5" targetRef="t6">
+      <conditionExpression xsi:type="tFormalExpression">Nachklaerung eingearbeitet</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="t6" targetRef="t7" />
+    <sequenceFlow id="f10" sourceRef="t7" targetRef="t8" />
+    <sequenceFlow id="f11" sourceRef="t8" targetRef="t9" />
+    <sequenceFlow id="f12" sourceRef="t9" targetRef="gw2" />
+    <sequenceFlow id="f13" sourceRef="gw2" targetRef="t11" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Score mindestens 9,5</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14" sourceRef="gw2" targetRef="t10" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Score unter 9,5</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="t10" targetRef="t9b">
+      <conditionExpression xsi:type="tFormalExpression">erneut pruefen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15b" sourceRef="t9b" targetRef="t11">
+      <conditionExpression xsi:type="tFormalExpression">Gate erreicht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f16" sourceRef="t11" targetRef="t12" />
+    <sequenceFlow id="f17" sourceRef="t12" targetRef="end_ok" />
+  </process>
+</definitions>

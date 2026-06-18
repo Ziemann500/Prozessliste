@@ -1,0 +1,20 @@
+{
+  "score": 10.0,
+  "quality_gate_score": 9.5,
+  "passed_quality_gate": true,
+  "passed_8_gate": true,
+  "hard_caps": [],
+  "summary": {
+    "element_count": 45,
+    "shape_count": 11,
+    "main_shape_count": 10,
+    "edge_count": 9,
+    "canvas_width": 1804.0,
+    "canvas_height": 380.0,
+    "estimated_density": 0.198,
+    "issue_count": 0,
+    "error_count": 0,
+    "warning_count": 0
+  },
+  "issues": []
+}

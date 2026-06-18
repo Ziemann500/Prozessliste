@@ -59,6 +59,33 @@ Personen bearbeitet werden
 - Prozesse nur dann zusammenfassen, wenn Trigger, Zweck und Output wirklich 
 identisch sind
 - Bei Unklarheit lieber als offene Frage markieren als raten
+- Detaillierte fachliche Regeln nicht im Prozess ausformulieren, wenn sie
+  später in eine Regeldatenbank gehören. Im Prozess nur Entscheidungsstelle,
+  Regelverweis und offene Regelfrage dokumentieren.
+- Es koennen unzaehlige Regeln zu einem Prozess existieren. Diese Regeln
+  werden nicht vollstaendig im Prozess oder in BPMN abgebildet, weil der
+  Prozess sonst nicht mehr direkt verstaendlich waere. Prozess und BPMN zeigen
+  die Entscheidungsstelle, Rolle, Ablaufwirkung und ggf. Regel-ID; die
+  Regeldatenbank darf spaeter bewusst sehr detailliert sein.
+- Auch die spätere Regeldokumentation ist keine Masken- oder Klickanleitung.
+  Keine Dokumentation auf Maskenebene, außer ein konkretes Feld oder eine
+  Routine ist fachlich/ERP-kritisch.
+- Prozess- und Regelbeschreibungen muessen auch fuer fachkundige Dritte ohne
+  internes Boening- oder Navision-Vorwissen verstaendlich sein. Interne
+  Kuerzel, Systembegriffe, Zeitraumcodes, Haken/Feldnamen und ERP-Sonderlogik
+  muessen direkt im Text erklaert werden, z. B. `0M bis 6M`,
+  `Allzeitbedarf`, `Anfragehaken`, `Sendehaken`, `Reservierung`,
+  `Rahmenmenge`, `Brokerbezug`, `MOQ` oder `VPE`. Wenn die Bedeutung nicht
+  sicher bekannt ist, darf sie nicht erfunden werden; sie ist als offene
+  Begriffsklaerung zu dokumentieren.
+- Offene Punkte muessen getrennt dokumentiert werden: echte offene Fragen,
+  bereits entschiedene oder bewusst abgegrenzte Punkte und Themen fuer die
+  spaetere Regeldatenbank. Geklaerte Punkte duerfen nicht weiter als offene
+  Risiken erscheinen.
+- Prozesspakete erhalten einen nachvollziehbaren Reifestatus. Zulässig sind:
+  `entwurf`, `fachlich_geprueft`, `bpmn_geprueft`,
+  `erp_relevant_geprueft`, `freigegeben`. Eine Zeichnung mit Beschreibung
+  bedeutet nicht automatisch ERP- oder Freigabereife.
 
 ## Systematische Lückenjagd
 Nach jeder größeren Erkenntnisschleife prüfe aktiv, ob noch unsichtbare, seltene oder implizite Prozesse fehlen.
@@ -172,6 +199,114 @@ mindestens folgendes benannt ist:
 - wesentliche Entscheidungslogik
 - wichtige Ausnahmen oder offene Fragen
 
+## Freigaberegel fuer Transformation
+Sobald die Prozessinventur weit genug ist, soll die Transformation in die
+naechste Projektphase aktiv vorgeschlagen werden.
+
+Die Transformation in Prozessdefinition, Regelerhebung, BPMN-Modellierung,
+BPMN-Validierung oder Diagrammgenerierung darf jedoch nicht automatisch
+gestartet werden.
+
+Vor der Ausfuehrung muss eine ausdrueckliche Freigabe von Thomas eingeholt
+werden. Ohne diese Freigabe bleibt es bei Vorschlag, Begruendung und
+naechstem empfohlenem Schritt.
+
+Diese Freigabe betrifft den Start einer neuen Transformationsphase oder einen
+Scopewechsel. Innerhalb einer bereits freigegebenen Teiltransformation ist
+keine zusaetzliche Freigabe je BPMN-Artefakt erforderlich. Entscheidend ist,
+dass der konkrete Prozess vor BPMN-Erzeugung fachlich vollstaendig und gegen
+das Prozess- und Regel-Gate geprueft ist.
+
+## Teiltransformation Prozessdefinition / Regeln / BPMN
+Am 2026-06-10 hat Thomas die Transformation trotz offener Lieferantenbewertung
+freigegeben.
+
+Diese Freigabe gilt als Teiltransformation:
+- Einkauf darf in die vorbereitende Prozessdefinitionsphase uebernommen werden.
+- EK-020 Lieferantenbewertung bleibt offen und wird spaeter fachlich zu Ende
+  gefuehrt.
+- Einkauf darf dadurch nicht als 100 % abgeschlossen gemeldet werden.
+- Lager bleibt untransformiert, solange die Lagerinventur nicht begonnen bzw.
+  nicht ausreichend beschrieben ist.
+- Prozessdefinitionen und Regeldateien koennen als Interview-Startpunkte
+  vorbereitet werden. BPMN-XML, Layout-XML, PDF-Export und Zeichnungen duerfen
+  aber erst erzeugt werden, wenn der Prozess fachlich vollstaendig genug ist
+  und die fuer Gateways/Entscheidungen relevanten Regeln ausreichend
+  dokumentiert sind.
+- Neue Freigaberegel ab 2026-06-14: Keine neue BPMN-Erzeugung fuer einen
+  Prozess, solange zentrale offene Muss-Fragen zu Trigger, Ende, Rollen,
+  Aktivitaeten, Gateways, Ausnahmen, Folgeprozess oder entscheidungsrelevanten
+  Regeln bestehen.
+- Klarstellung ab 2026-06-14: Nach bestandenem Prozess- und Regel-Gate darf
+  die BPMN-Erzeugung fortgesetzt werden; eine separate ausdrueckliche Freigabe
+  nur fuer XML, Layout-XML, PDF oder Zeichnung ist nicht erforderlich.
+- Die Regeldatei muss vor BPMN mindestens alle in der BPMN verwendeten
+  Entscheidungsstellen mit Regel-ID, Bedingung, Datenbasis, Owner, Ergebnis
+  und offenen Restfragen enthalten. Reine Regel-Platzhalter reichen nicht fuer
+  BPMN-XML oder Zeichnung.
+- Das Regel-Gate vor BPMN bedeutet nicht, dass alle spaeter moeglichen
+  Detailregeln vollstaendig erhoben sein muessen. Es reicht, wenn die im
+  BPMN sichtbaren Entscheidungen fachlich tragfaehig referenziert sind. Die
+  vollstaendige, auch sehr detaillierte Regelerhebung erfolgt spaeter in der
+  Regeldatenbank.
+- Klarstellung ab 2026-06-15: Die detaillierte Regeldatenbank wird erst nach
+  Erstellung aller vorgesehenen Zeichnungen ausgearbeitet. Bis dahin werden
+  Regeln nur so weit dokumentiert, wie sie fuer Prozessverstaendnis,
+  BPMN-Gateways, Rollen, Ablaufwirkung und offene Restfragen notwendig sind.
+- Vorhandene frueher erzeugte BPMN-Arbeitsstaende bleiben als historische
+  Artefakte erhalten, gelten aber nach dieser Regel nicht automatisch als
+  freigegeben, wenn Prozess oder Regeln noch unvollstaendig sind.
+- Fuer BPMN gilt: zuerst wird eine anzeigeunabhaengige BPMN-Modell-XML
+  erzeugt. Diagramm-Layout, PDF-Export und optische Anordnung sind
+  nachgelagerte Darstellungen und duerfen das fachliche Modell nicht
+  unbemerkt veraendern.
+- Fuer jede BPMN-Modellierung gilt zweistufig:
+  1. Zuerst wird eine anzeigeunabhaengige fachliche BPMN-Modell-XML ohne
+     verbindliche Layoutinformationen erzeugt.
+  2. Erst danach wird eine separate BPMN-Layout-XML mit BPMN-DI,
+     Formatierung, Bounds, Waypoints und Label-Bounds erzeugt. Diese
+     Layout-XML muss eine Optikbewertung von mindestens 9,5/10 erreichen.
+- Fuer jede freizugebende Zeichnung muss zusaetzlich ein separates
+  Beschreibungs-PDF erstellt werden. Es beschreibt den Prozess sehr
+  verstaendlich in normaler Sprache. Nicht mehr und nicht weniger.
+  Es ist kein Pruefbericht, keine Regeldatenbank, keine technische
+  Artefaktuebersicht und keine Masken- oder Klickanleitung. Ablage:
+  `prozessinventur/bpmn/beschreibungen/<abteilung>/`.
+  Interne Kuerzel und ERP-Begriffe muessen im Beschreibungs-PDF so erklaert
+  werden, dass ein externer fachkundiger Leser den Ablauf ohne Rueckfrage
+  nachvollziehen kann.
+  Zeichnungs-PDF und Beschreibungs-PDF muessen jeweils einen klaren
+  Prozessrahmen mit `Trigger`, `Input` und `Output` enthalten. Fehlt einer
+  dieser drei Punkte in Zeichnung oder Beschreibung, gilt das Prozesspaket
+  nicht als `bpmn_geprueft`.
+  Offene Punkte werden im Beschreibungs-PDF in echte offene Fragen, bewusst
+  entschiedene/abgegrenzte Punkte und spaetere Regeldatenbank getrennt.
+- BPMN-Lanes muessen verantwortliche Rollen oder Organisationseinheiten
+  zeigen. Technische Systeme gehoeren nur dann in eine Lane, wenn sie selbst
+  der ausfuehrende Prozessakteur sind; sonst werden sie in Aktivitaet,
+  System-/Datentabelle oder Beschreibung dokumentiert.
+- Jede erzeugte BPMN-XML muss technisch validiert werden. Mindestpflicht ist
+  die Projektpruefung `scripts/validate_bpmn_xml.py <xml-datei>`. Vor finaler
+  BPMN-Freigabe ist zusaetzlich eine BPMN-2.0-XSD-Pruefung oder ein
+  erfolgreicher Import in ein BPMN-Werkzeug erforderlich.
+- Bei jeder Pruefung oder Verbesserung von BPMN-Diagrammen ist zwingend der
+  Skill `$bpmn-optik-pruefer` zu verwenden. Wenn der Skill in der aktuellen
+  Arbeitsumgebung nicht verfuegbar ist, darf die optische Diagrammpruefung
+  nicht stillschweigend ersetzt werden; der fehlende Skill ist als Blocker
+  fuer die optische Pruefung zu benennen.
+- Der Skill `$bpmn-optik-pruefer` darf erst enden, wenn die bewertete
+  Darstellung mindestens 9,5/10 erreicht oder ein harter Blocker
+  dokumentiert ist. Werte unter 9,5 gelten als nicht freigegeben.
+- Bei Layout-XMLs muessen Pfeilanfang und Pfeilende den sichtbaren Symbolrand
+  treffen. Ereignisse bleiben kreisfoermig/quadratisch, Gateways
+  rautenfoermig/quadratisch; lange Namen werden ueber BPMNLabel-Bounds
+  platziert, nicht durch verbreiterte Kreis- oder Gateway-Bounds. Zwischen
+  Ereigniskreis und Pfeilspitze darf kein sichtbarer Spalt bleiben.
+
+Die Anschlussphase ist in `prozessinventur/referenz/phasenmodell.md`
+beschrieben. Status der Anschlussphase steht in
+`prozessinventur/state/phase_status.json`.
+
 ## Abschlussregel
 Die Inventur darf nur dann als abgeschlossen gemeldet werden, wenn die 
 Kriterien in `prozessinventur/referenz/ziel_und_pruefung.md` erfüllt sind.
@@ -221,3 +356,131 @@ Kontextbezogene Suchfelder Lager:
 - nicht überreden
 - keine Schein-Sicherheit
 - lieber offen benennen, was noch unsicher ist
+
+<!-- BEGIN ZUSATZ_SKILLS_PROZESSINVENTUR_ERP -->
+
+## Zusatz-Skills für Prozess-, BPMN- und ERP-Reifegrad 9+
+
+Dieses Projekt nutzt neben `prozessinventur`, `md-bpmn-faehigkeitspruefer` und `bpmn-optik-pruefer` weitere Qualitätsskills. Sie dienen dazu, fachliche Scheingenauigkeit zu verhindern und die ERP-Vorbereitung belastbarer zu machen.
+
+### Verbindliche Skill-Reihenfolge
+
+Wenn aus Prozesswissen ein prüffähiges Artefakt entstehen soll, gilt diese Reihenfolge:
+
+1. **Inventur / Erhebung**: `prozessinventur`
+2. **Markdown-BPMN-Fähigkeit**: `md-bpmn-faehigkeitspruefer`
+3. **Regel- und Gateway-Reife**: `regel-gateway-pruefer`
+4. **E2E-Schnittstellen und Übergaben**: `e2e-schnittstellen-pruefer`, sobald Vor-/Folgeprozesse, externe Partner, Nachrichtenflüsse oder Datenübergaben betroffen sind
+5. **ERP-Fit-Gap / Sollprozess-Vorbereitung**: `erp-fit-gap-pruefer`, sobald ERP-Anforderungen, Sollprozesse, DMS, CRM, Projektmanagement, Kostenrechnung, Reservierung, Chargen, Seriennummern, Aftersales, Refit oder Systemintegratoren betroffen sind
+6. **BPMN-Layout und Optik**: `bpmn-optik-pruefer`
+7. **Rueckfuehrung von Befunden**: `bpmn-rueckfuehrungs-pruefer`, sobald ein Befund aus Review, Optik, Beschreibung, XML, ERP-/E2E-Pruefung oder externer Bewertung korrigiert werden muss
+8. **Konsistenzprüfung nach Änderungen**: `artefakt-konsistenz-pruefer`
+
+### Harte Qualitäts-Gates
+
+- Keine BPMN-XML erzeugen, wenn `md-bpmn-faehigkeitspruefer` unter 9,0/10 liegt.
+- Keine BPMN-XML erzeugen, wenn `regel-gateway-pruefer` unter 9,0/10 liegt oder Gateway-Regeln Platzhalter enthalten.
+- Keine E2E-Collaboration oder Nachrichtenflüsse finalisieren, wenn `e2e-schnittstellen-pruefer` unter 9,0/10 liegt.
+- Keine ERP-Anforderungen als final markieren, wenn `erp-fit-gap-pruefer` unter 9,0/10 liegt.
+- Keine Migration oder Qualitätsanhebung als abgeschlossen melden, wenn `artefakt-konsistenz-pruefer` unter 9,0/10 liegt.
+- Keine optische BPMN-Freigabe unter 9,5/10 im `bpmn-optik-pruefer`.
+- Keine fachlichen Befunde direkt in XML, Layout, Zeichnung, Beschreibung oder ZIP korrigieren, bevor `bpmn-rueckfuehrungs-pruefer` die richtige Ursprungsebene bestimmt hat.
+
+### Wann welcher Zusatz-Skill zu nutzen ist
+
+Nutze `regel-gateway-pruefer`, wenn:
+
+- Entscheidungen, Gateways, Freigaben, Regeln, Ausnahmen oder Eskalationen betroffen sind
+- eine Regeldatei zu einem Prozess erzeugt oder geändert wurde
+- ein Prozess in BPMN überführt werden soll
+
+Nutze `e2e-schnittstellen-pruefer`, wenn:
+
+- ein Prozess Vor- oder Folgeprozesse hat
+- Übergaben zwischen Einkauf, Lager, Vertrieb, Produktion, SMD-Fertigung, Projektleitung, Qualitätssicherung, Kunde, Lieferant, Systemintegrator, ERP oder DMS vorkommen
+- Datenobjekte, Nachrichtenflüsse oder externe Pools für BPMN relevant sind
+
+Nutze `erp-fit-gap-pruefer`, wenn:
+
+- aus Ist-Prozessen Anforderungen für die neue ERP abgeleitet werden
+- Sollprozesse, ERP-Module, DMS, CRM, Projektmanagement, Kostenrechnung, Reservierung, Seriennummern, Chargen, Aftersales, Refit oder Systemintegratoren betroffen sind
+- strategische Ziele in Prozessanforderungen übersetzt werden sollen
+
+Nutze `artefakt-konsistenz-pruefer`, wenn:
+
+- Dateien migriert, umbenannt, transformiert oder massenhaft geändert wurden
+- Prozessdefinition, Regeldatei, BPMN, Statusdateien oder Scorecards synchron sein müssen
+- ein Abschlussbericht oder eine 9plus-Bewertung erstellt werden soll
+
+Nutze `bpmn-rueckfuehrungs-pruefer`, wenn:
+
+- ein Befund aus Zeichnung, Beschreibungs-PDF, XML, Optikpruefung, Review oder externer Bewertung korrigiert werden soll
+- unklar ist, ob die Korrektur in Inventur, Prozessaufnahme, Prozessdefinition, Regeldatei, BPMN-MD, Modell-XML, Layout-XML, Beschreibungsgenerator, Statusdatei oder ZIP erfolgen muss
+- nach einer Korrektur festgelegt werden muss, welche nachgelagerten Artefakte neu erzeugt werden
+
+### Grundregel gegen Scheingenauigkeit
+
+Fehlende fachliche Informationen dürfen nicht erfunden werden. Sie sind als offene Fragen mit Fundstelle, Risiko und nächster bester Klärfrage zu dokumentieren.
+
+<!-- END ZUSATZ_SKILLS_PROZESSINVENTUR_ERP -->
+
+<!-- BEGIN INTERVIEWER_SKILLS -->
+
+## Interviewer-Skills für Prozessinventur und Prozessaufnahme
+
+Dieses Projekt trennt verbindlich zwischen **Prozessinventur** und **Prozessaufnahme**.
+
+Die Prozessinventur beantwortet: Welche Prozesse gibt es überhaupt?
+Die Prozessaufnahme beantwortet: Wie läuft ein konkreter Prozess fachlich vollständig ab?
+
+### Verbindliche Skills
+
+- `prozessinventur-interviewer`: wird genutzt, um Prozesslandschaften, Prozesslisten, Prozesskandidaten, Prozess-Owner, grobe Trigger, grobe Ergebnisse, ERP-Relevanz, Prioritäten und Inventurlücken zu ermitteln.
+- `prozessaufnahme-interviewer`: wird genutzt, um einen einzelnen Prozess detailliert aufzunehmen und alle Informationen für Markdown-Prozessdefinition, Regeln, BPMN-Fähigkeit, XML-Erzeugung, ERP-Fit-Gap und Rückführungsprüfung zu erfassen.
+
+### Verbindliche Skill-Reihenfolge
+
+Für neue oder wesentlich geänderte Prozesse gilt künftig diese Reihenfolge:
+
+1. `prozessinventur-interviewer`
+2. `prozessaufnahme-interviewer`
+3. `md-bpmn-faehigkeitspruefer`
+4. `regel-gateway-pruefer`
+5. `e2e-schnittstellen-pruefer`
+6. `erp-fit-gap-pruefer`
+7. `artefakt-konsistenz-pruefer`
+8. fachliche XML-Erzeugung
+9. Optik-XML- / BPMN-Erzeugung
+10. `bpmn-optik-pruefer`
+11. `bpmn-rueckfuehrungs-pruefer`
+12. Korrektur an der richtigen Ursprungsebene
+13. Neuerzeugung nachgelagerter Artefakte
+14. Abschlussbewertung
+
+Wenn einzelne nachgelagerte Skills im Projekt noch nicht vorhanden sind, darf die Reihenfolge sinngemäß angewendet werden. Fehlende Skills dürfen nicht durch erfundene Ergebnisse ersetzt werden.
+
+### Harte Qualitäts-Gates
+
+- Aus reiner Prozessinventur darf keine BPMN erzeugt werden.
+- Eine Prozessinventur gilt erst ab 9,0/10 als belastbar abgeschlossen.
+- Eine Prozessaufnahme gilt erst ab 9,0/10 als vollständig.
+- Keine BPMN-Erzeugung, wenn Trigger, Endzustand, Rollen, Inputs/Outputs, Gateways, Entscheidungsregeln, Ausnahmen oder Systemübergaben fehlen.
+- Fehlende Informationen dürfen nicht erfunden werden.
+- Unklare Informationen sind als offene Fragen mit Risiko, Fundstelle und nächster Klärfrage zu dokumentieren.
+- Bestehende Prozessinhalte dürfen bei Interviewer-Prüfungen nicht blind überschrieben werden.
+
+### Nachträgliche Anwendung auf bestehende Prozesse
+
+Die Interviewer-Skills dürfen nachträglich auf vorhandene Prozessdefinitionen angewendet werden. Dabei gilt:
+
+- vorhandene Inhalte bleiben erhalten
+- Lücken werden als offene Fragen dokumentiert
+- Prozessdefinitionen werden nur fachlich geändert, wenn die Änderung durch vorhandene Informationen belegt ist
+- bei fehlender Information wird keine Scheingenauigkeit erzeugt
+- Bewertung und Reifegrad werden transparent angegeben
+
+### Ziel
+
+Die Qualität der späteren BPMN-, Regel-, XML-, ERP- und DMS-Artefakte soll bereits bei der Erhebung abgesichert werden. Je besser Interview und Aufnahme sind, desto weniger Nacharbeit entsteht in BPMN, XML, Optik und Rückführung.
+
+<!-- END INTERVIEWER_SKILLS -->

@@ -5,9 +5,9 @@ ebene: L3
 cluster: EOL & Abkündigung
 prozessname: LTB-Bestellung und Artikelsperrung
 status: beschrieben
-vollstaendigkeit_pct: 70
+vollstaendigkeit_pct: 78
 owner_rolle: Einkäufer
-letzte_aktualisierung: 2026-05-09
+letzte_aktualisierung: 2026-06-08
 ---
 
 # LTB-Bestellung und Artikelsperrung
@@ -27,10 +27,12 @@ letzte_aktualisierung: 2026-05-09
 - Trigger: GL-Freigabe der LTB-Menge liegt vor
 
 ## Input
+- Input 3: Genehmigte LTB-Menge bzw. GL-genehmigte Entscheidung per Mail
 - Input 1: Freigegebene LTB-Menge
 - Input 2: Lieferant und Hersteller aus Hersteller-Lieferantenmatrix (EK-014)
 
 ## Output
+- Output 4: Einkauf bestellt nach GL-genehmigter LTB-Entscheidung
 - Output 1: LTB-Bestellung in Navision angelegt und versendet
 - Output 2: Einkaufssperre auf dem Artikel gesetzt (kein weiterer Nachschub wird durch Bestellvorschlag ausgelöst)
 - Output 3: Sicherheitsbestand definiert (Alarmschwelle für rechtzeitige Reaktion wenn LTB nicht ausreicht)
@@ -44,6 +46,8 @@ letzte_aktualisierung: 2026-05-09
 - Wichtige Datenobjekte / Felder: Einkaufssperre-Flag, Sicherheitsbestand, Bestellmenge, Bestelldatum
 
 ## Wesentliche Schritte
+0. Einkauf erhaelt die GL-genehmigte LTB-Menge bzw. Entscheidung in der Regel per Mail.
+0. Einkauf bestellt anschliessend.
 1. Einkäufer legt LTB-Bestellung in Navision an (normale Bestellmaske)
 2. Bestellung wird an Lieferant versendet (per Mail-Routine)
 3. Einkaufssperre auf dem Artikel gesetzt → Artikel erscheint nicht mehr im Bestellvorschlag

@@ -1,0 +1,118 @@
+Projektbeschreibung - Prozessinventur Einkauf und Lager
+Stand: 2026-06-16
+
+1. Zweck des Projekts
+Dieses Repository dokumentiert die strukturierte Prozessinventur fuer Einkauf und Lager bei Boening Automationstechnologie.
+Ziel der aktuellen Phase ist eine moeglichst vollstaendige, hierarchisch geordnete Prozessliste als Grundlage fuer spaetere vertiefte Prozessinterviews, Prozessdefinitionen, Regeln und BPMN-Zeichnungen.
+
+Das Projekt ist bewusst nicht als reine Prozessgrafik-Sammlung angelegt. Es steuert eine unterbrechbare fachliche Inventur mit Statusdateien, Templates, Regeln, Skills, Validierungsskripten und klaren Freigabegates.
+
+2. Fachlicher Kontext
+Thomas ist Einkaufsleiter und ERP-Verantwortlicher. Das aktuelle ERP ist Navision 2004/2009. Eine ERP-Evaluation mit IFS und Business Central laeuft.
+Die betrachteten Unternehmensbereiche sind zunaechst Einkauf und Lager. Der Standard-Einstieg im Einkauf ist der Bestellvorschlag; im Lager sind Wareneingang, Einlagerung, Reservierung/Entnahme und Inventur die Startanker.
+
+3. Arbeitsmodus
+Die Prozessinventur folgt den Regeln in AGENTS.md, CLAUDE.md und den Prozessinventur-Skills fuer Codex und Claude.
+Wichtig sind:
+- konsequent speichern und wiederaufnehmbar arbeiten
+- erst Breite, dann Tiefe
+- keine vagen Begriffe unkommentiert uebernehmen
+- implizites Wissen sichtbar machen
+- konkrete Beispiele nutzen
+- keine Soll-Prozess-Diskussion ausser zur Abgrenzung des Ist
+- keine Vermischung unterschiedlicher Prozesse nur wegen gleicher Personen
+- offene Fragen lieber dokumentieren als raten
+
+4. Claude-/Codex-Kompatibilitaet
+Das Projekt muss in beiden Arbeitsumgebungen steuerbar bleiben:
+- Codex nutzt AGENTS.md und .agents/skills/prozessinventur/SKILL.md.
+- Claude nutzt CLAUDE.md und .claude/skills/prozessinventur/SKILL.md.
+Inhaltliche Regeln muessen in beiden Welten konsistent bleiben.
+
+5. Statuslogik der Inventur
+Erlaubte Prozessstatus:
+- kandidat: Prozess vermutet oder grob benannt, aber noch nicht ausreichend beschrieben.
+- beschrieben: Pflichtfelder fuer die Inventur weitgehend vorhanden.
+- validiert: durch konkrete Beispiele und Gegenpruefung bestaetigt; keine zentrale Unklarheit mehr offen.
+
+Fortschritt wird in prozessinventur/state/inventur_status.json und prozessinventur/state/fortschritt.md festgehalten.
+Aktueller heuristischer Stand laut Arbeitsnotizen:
+- Einkauf: 82 %
+- Lager: 0 %
+- Gesamt: 41 %
+100 % duerfen erst gemeldet werden, wenn die harten Abschlusskriterien aus prozessinventur/referenz/ziel_und_pruefung.md erfuellt sind.
+
+6. Transformation in Prozessdefinition, Regeln und BPMN
+Thomas hat am 2026-06-10 eine Teiltransformation freigegeben.
+Diese gilt fuer Einkauf, obwohl EK-020 Lieferantenbewertung noch offen bleibt.
+Lager bleibt fuer die Transformation gesperrt, solange die Lagerinventur nicht ausreichend beschrieben ist.
+
+Wichtige Regeln:
+- Prozessdefinitionen und Regeldateien duerfen als Interview-Startpunkte vorbereitet werden.
+- BPMN-XML, Layout-XML, PDF-Export und Zeichnungen duerfen nur erzeugt werden, wenn Prozess und sichtbare Entscheidungsregeln ausreichend geklaert sind.
+- Es braucht keine separate Freigabe je XML/PDF, wenn Prozess- und Regel-Gate bestanden sind.
+- Detailregeldatenbank wird erst nach Erstellung der vorgesehenen Zeichnungen ausgearbeitet.
+
+7. BPMN-Regeln
+BPMN wird zweistufig erzeugt:
+1. Anzeigeunabhaengige fachliche BPMN-Modell-XML.
+2. Separate Layout-XML mit BPMN-DI, Bounds, Waypoints und Labels.
+
+Jede BPMN-XML muss mit scripts/validate_bpmn_xml.py validiert werden.
+Vor finaler Freigabe ist zusaetzlich eine BPMN-2.0-XSD-Pruefung oder ein erfolgreicher Import in ein BPMN-Werkzeug vorgesehen.
+
+Bei optischer Pruefung und Verbesserung von Diagrammen ist der Skill bpmn-optik-pruefer verbindlich.
+Das Optik-Gate liegt bei mindestens 9,5/10.
+Unter 9,5 gilt eine Zeichnung als nicht freigegeben.
+
+Zu jeder freizugebenden Zeichnung gehoert ein separates Beschreibungs-PDF aus der Prozessdefinitions-MD.
+Dieses PDF muss Zweck, Start/Ende, Rollen/Lanes, Gateways, Regelverweise, Varianten, offene Restfragen, technische Pruefstaende und die zugehoerige BPMN-Zeichnung enthalten.
+
+8. Zentrale Ordner
+- .agents/skills/: Codex-Skills und Skill-Ergaenzungen.
+- .claude/skills/: Claude-Skills.
+- commands/: wiederverwendbare Befehls-/Arbeitsanweisungen.
+- prozessinventur/referenz/: Ziel, Pruefkriterien, Prozessebenen, Glossar, BPMN-Konventionen und Phasenmodell.
+- prozessinventur/state/: aktueller Arbeitsstand, Fortschritt und Phasenstatus.
+- prozessinventur/templates/: Templates fuer Prozessinventur, Prozessdefinitionen und Regeln.
+- prozessinventur/abteilungen/: Inventurquellen und Abteilungsindizes.
+- prozessinventur/prozessdefinitionen/: vorbereitete und teilweise BPMN-faehige Prozessdefinitionen.
+- prozessinventur/regeln/: Prozessregeldateien und uebergreifende Regeln.
+- prozessinventur/bpmn/: BPMN-Modell-XML, Layout-XML, PDFs, Beschreibungen und Zeichnungen.
+- scripts/: Generatoren, Validatoren, Renderer und Layout-Hilfen.
+- reports/: Pruefberichte, Konsistenzberichte und Arbeitsnachweise.
+
+9. Dateien, die das Projekt besonders steuern
+- AGENTS.md: Hauptsteuerung fuer Codex, Projektregeln, Freigaben, Statuslogik, BPMN-Regeln.
+- CLAUDE.md: inhaltlich parallele Hauptsteuerung fuer Claude.
+- .agents/skills/prozessinventur/SKILL.md: Arbeitsmodus fuer Prozessinventur in Codex.
+- .claude/skills/prozessinventur/SKILL.md: Arbeitsmodus fuer Prozessinventur in Claude.
+- .agents/skills/bpmn-optik-pruefer/SKILL.md: verbindlicher Pruef- und Verbesserungsablauf fuer BPMN-Optik.
+- prozessinventur/referenz/ziel_und_pruefung.md: Abschlusskriterien und Prozentlogik.
+- prozessinventur/referenz/prozessebenen.md: Ebenenlogik L2 bis L5.
+- prozessinventur/referenz/glossar.md: zentrale Begriffsklaerung.
+- prozessinventur/referenz/phasenmodell.md: Anschlussphase nach der Inventur.
+- prozessinventur/referenz/bpmn_konventionen.md: Modellierungs- und Darstellungskonventionen.
+- prozessinventur/state/inventur_status.json: maschinenlesbarer Inventurstatus.
+- prozessinventur/state/fortschritt.md: chronologischer Arbeitsstand.
+- prozessinventur/state/phase_status.json: Status der Transformationsphase.
+- prozessinventur/templates/: Vorlagen, die Form und Mindestinhalt neuer Dateien steuern.
+- scripts/bpmn_from_process_md.py: erzeugt BPMN-XML aus Prozessdefinitions-MD.
+- scripts/validate_bpmn_xml.py: prueft BPMN-XML gegen Projektregeln.
+- scripts/optimize_bpmn_layout_xml_95.py: kuratiert Layout-XMLs auf Optik-Gate-Niveau.
+- scripts/render_bpmn_xml_to_pdf.py: erzeugt Zeichnungs-PDFs aus BPMN-Layout-XML.
+- scripts/generate_bpmn_description_pdf.py: erzeugt Pflicht-Beschreibungs-PDFs.
+- scripts/validate_process_definition_phase.py: prueft die Prozessdefinitionsphase.
+
+10. Aktueller fachlicher Stand
+Einkauf ist weit beschrieben und teiltransformiert.
+Mehrere Prozesse haben Prozessdefinitionen, Regeldateien und BPMN-Artefakte.
+Aktuelle layout-95-Zeichnungen existieren unter anderem fuer MW-001, EK-001 bis EK-010, EK-012 und PRJ-001.
+EK-012 wurde am 2026-06-15 nach Rollenabgrenzung ueberarbeitet und optisch mit 9,64/10 bestanden.
+
+Lager ist noch nicht ausreichend gestartet. Der Lagerbereich ist als 0 % gefuehrt und fuer Transformation/BPMN gesperrt.
+
+11. Inhalt dieser ZIP
+Diese ZIP enthaelt die Steuerdateien des Projekts und diese Projektbeschreibung.
+Nicht enthalten sind bewusst die fachlichen Prozessdaten, Zeichnungs-PDFs, umfangreichen Reports, alte ZIP-Archive und temporaere Renderdateien.
+Die ZIP ist damit als kompakte Uebergabe der Projektlogik, Regeln, Statusdateien, Templates, Skills und Automatisierung gedacht.

@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_001" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_001" name="Bestellvorschlag aus Planungslauf-Output erzeugen" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_001">
+      <lane id="Lane_Einkauf_Materialwirtschaft" name="Einkauf / Materialwirtschaft">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+        <flowNodeRef>end_skip</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Bestellvorschlag wird geoeffnet oder erzeugt">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <userTask id="t1" name="Bestellvorschlag oeffnen oder erzeugen">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+    </userTask>
+    <serviceTask id="t2" name="Bedarfsergebnis aus Planungslauf uebernehmen">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+    </serviceTask>
+    <businessRuleTask id="t3" name="Vorhandene Bestellvorschlaege pruefen">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-EK-001-001</documentation>
+    </businessRuleTask>
+    <exclusiveGateway id="gw1" name="Bedarf bereits in anderem Bestellvorschlag enthalten?">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-001-001</documentation>
+    </exclusiveGateway>
+    <serviceTask id="t4" name="Bedarf im aktuellen Bestellvorschlag anzeigen">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-001-001</documentation>
+    </serviceTask>
+    <serviceTask id="t5" name="Bedarfsspalten bereitstellen">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-001-002</documentation>
+    </serviceTask>
+    <endEvent id="end_ok" name="Bedarf ist im Bestellvorschlag sichtbar">
+      <incoming>f8</incoming>
+    </endEvent>
+    <endEvent id="end_skip" name="Bedarf wird nicht erneut angezeigt">
+      <incoming>f5</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="t3" />
+    <sequenceFlow id="f4" sourceRef="t3" targetRef="gw1" />
+    <sequenceFlow id="f5" sourceRef="gw1" targetRef="end_skip" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Bedarf ist bereits in anderem Bestellvorschlag enthalten</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="gw1" targetRef="t4" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Bedarf ist noch in keinem anderen Bestellvorschlag enthalten</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="t4" targetRef="t5" />
+    <sequenceFlow id="f8" sourceRef="t5" targetRef="end_ok" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_EK_001">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_EK_001" bpmnElement="Process_EK_001">
+      <bpmndi:BPMNShape id="Shape_Lane_Einkauf_Materialwirtschaft" bpmnElement="Lane_Einkauf_Materialwirtschaft" isHorizontal="true">
+        <dc:Bounds x="10" y="23" width="1924" height="547" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="start">
+        <dc:Bounds x="80" y="238" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="15" y="290" width="190" height="58" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t1" bpmnElement="t1">
+        <dc:Bounds x="240" y="210" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t2" bpmnElement="t2">
+        <dc:Bounds x="520" y="210" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t3" bpmnElement="t3">
+        <dc:Bounds x="800" y="210" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw1" bpmnElement="gw1">
+        <dc:Bounds x="1080" y="225" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="940" y="295" width="300" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t4" bpmnElement="t4">
+        <dc:Bounds x="1240" y="390" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t5" bpmnElement="t5">
+        <dc:Bounds x="1520" y="390" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_ok" bpmnElement="end_ok">
+        <dc:Bounds x="1800" y="413" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1715" y="465" width="210" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_skip" bpmnElement="end_skip">
+        <dc:Bounds x="1240" y="93" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1140" y="145" width="230" height="56" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_f1" bpmnElement="f1">
+        <di:waypoint x="124" y="260" />
+        <di:waypoint x="240" y="257" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f2" bpmnElement="f2">
+        <di:waypoint x="460" y="255" />
+        <di:waypoint x="520" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f3" bpmnElement="f3">
+        <di:waypoint x="740" y="255" />
+        <di:waypoint x="800" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4" bpmnElement="f4">
+        <di:waypoint x="1020" y="255" />
+        <di:waypoint x="1080" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5" bpmnElement="f5">
+        <di:waypoint x="1126" y="241" />
+        <di:waypoint x="1246" y="130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f6" bpmnElement="f6">
+        <di:waypoint x="1127" y="268" />
+        <di:waypoint x="1290" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f7" bpmnElement="f7">
+        <di:waypoint x="1460" y="435" />
+        <di:waypoint x="1520" y="435" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f8" bpmnElement="f8">
+        <di:waypoint x="1740" y="435" />
+        <di:waypoint x="1800" y="435" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

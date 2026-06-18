@@ -1,0 +1,242 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_007" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_007" name="Sonderbestellung durchfuehren" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_007">
+      <lane id="Lane_Einkaeuferin_Sonderbestellungen" name="Einkaeuferin Sonderbestellungen">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>end_clarify</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>t7</flowNodeRef>
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>t9</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Genehmigte CWA-Bedarfsmeldung liegt vor">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-001</documentation>
+    </startEvent>
+    <userTask id="t1" name="CWA-Bedarfsmeldung sichten">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-001</documentation>
+    </userTask>
+    <userTask id="t2" name="Bestellfaehigkeit pruefen">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-002</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Bedarfsmeldung bestellfaehig?">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-002, REG-EK-007-003</documentation>
+    </exclusiveGateway>
+    <userTask id="t3" name="CWA-Vorgang abbrechen und beenden">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-003</documentation>
+    </userTask>
+    <endEvent id="end_clarify" name="Vorgang beendet - Artikel neu beantragen">
+      <incoming>f5</incoming>
+      <documentation>Regel-Refs: REG-EK-007-003</documentation>
+    </endEvent>
+    <userTask id="t4" name="Lieferant pruefen">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-004</documentation>
+    </userTask>
+    <exclusiveGateway id="gw2" name="Lieferant verwendbar?">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-004</documentation>
+    </exclusiveGateway>
+    <userTask id="t5" name="Lieferant anlegen">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-004</documentation>
+    </userTask>
+    <userTask id="t6" name="Sonderbestellung in Navision anlegen">
+      <incoming>f9</incoming>
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-005</documentation>
+    </userTask>
+    <userTask id="t7" name="CWA-Daten nach Navision uebertragen">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-006</documentation>
+    </userTask>
+    <sendTask id="t8" name="Sonderbestellung senden">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-007</documentation>
+    </sendTask>
+    <userTask id="t9" name="CWA-Workflow beenden">
+      <incoming>f13</incoming>
+      <outgoing>f14</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-008</documentation>
+    </userTask>
+    <endEvent id="end_ok" name="Sonderbestellung versendet und CWA beendet">
+      <incoming>f14</incoming>
+      <documentation>Regel-Refs: REG-EK-007-008</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="gw1" />
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="t3" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Angaben fehlen oder sind nicht bestellfaehig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="t3" targetRef="end_clarify" />
+    <sequenceFlow id="f6" sourceRef="gw1" targetRef="t4" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Bedarfsmeldung ist bestellfaehig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="t4" targetRef="gw2" />
+    <sequenceFlow id="f8" sourceRef="gw2" targetRef="t5" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant nicht vorhanden oder nicht verwendbar</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="t5" targetRef="t6">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant angelegt und verwendbar</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="gw2" targetRef="t6" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant verwendbar</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="t6" targetRef="t7" />
+    <sequenceFlow id="f12" sourceRef="t7" targetRef="t8" />
+    <sequenceFlow id="f13" sourceRef="t8" targetRef="t9" />
+    <sequenceFlow id="f14" sourceRef="t9" targetRef="end_ok" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_EK_007">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_EK_007" bpmnElement="Process_EK_007">
+      <bpmndi:BPMNShape id="Shape_Lane_Einkaeuferin_Sonderbestellungen" bpmnElement="Lane_Einkaeuferin_Sonderbestellungen" isHorizontal="true">
+        <dc:Bounds x="30" y="40" width="2180" height="910" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="start">
+        <dc:Bounds x="80" y="158" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="10" y="210" width="235" height="56" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t1" bpmnElement="t1">
+        <dc:Bounds x="220" y="130" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t2" bpmnElement="t2">
+        <dc:Bounds x="480" y="130" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw1" bpmnElement="gw1">
+        <dc:Bounds x="740" y="145" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="625" y="215" width="275" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t3" bpmnElement="t3">
+        <dc:Bounds x="720" y="350" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_clarify" bpmnElement="end_clarify">
+        <dc:Bounds x="1010" y="373" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="895" y="425" width="315" height="64" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t4" bpmnElement="t4">
+        <dc:Bounds x="920" y="130" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw2" bpmnElement="gw2">
+        <dc:Bounds x="1180" y="145" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1075" y="215" width="270" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t5" bpmnElement="t5">
+        <dc:Bounds x="1160" y="350" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t6" bpmnElement="t6">
+        <dc:Bounds x="1180" y="560" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t7" bpmnElement="t7">
+        <dc:Bounds x="1440" y="560" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t8" bpmnElement="t8">
+        <dc:Bounds x="1440" y="760" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t9" bpmnElement="t9">
+        <dc:Bounds x="1700" y="760" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_ok" bpmnElement="end_ok">
+        <dc:Bounds x="2000" y="783" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1900" y="835" width="290" height="56" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_f1" bpmnElement="f1">
+        <di:waypoint x="124" y="180" />
+        <di:waypoint x="220" y="177" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f2" bpmnElement="f2">
+        <di:waypoint x="440" y="175" />
+        <di:waypoint x="480" y="175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f3" bpmnElement="f3">
+        <di:waypoint x="700" y="175" />
+        <di:waypoint x="740" y="175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4" bpmnElement="f4">
+        <di:waypoint x="770" y="205" />
+        <di:waypoint x="770" y="310" />
+        <di:waypoint x="830" y="310" />
+        <di:waypoint x="830" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5" bpmnElement="f5">
+        <di:waypoint x="940" y="395" />
+        <di:waypoint x="1010" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f6" bpmnElement="f6">
+        <di:waypoint x="800" y="175" />
+        <di:waypoint x="920" y="175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f7" bpmnElement="f7">
+        <di:waypoint x="1140" y="175" />
+        <di:waypoint x="1180" y="175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f8" bpmnElement="f8">
+        <di:waypoint x="1210" y="205" />
+        <di:waypoint x="1210" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f9" bpmnElement="f9">
+        <di:waypoint x="1270" y="440" />
+        <di:waypoint x="1270" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f10" bpmnElement="f10">
+        <di:waypoint x="1240" y="175" />
+        <di:waypoint x="1450" y="175" />
+        <di:waypoint x="1450" y="520" />
+        <di:waypoint x="1290" y="520" />
+        <di:waypoint x="1290" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f11" bpmnElement="f11">
+        <di:waypoint x="1400" y="605" />
+        <di:waypoint x="1440" y="605" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f12" bpmnElement="f12">
+        <di:waypoint x="1550" y="650" />
+        <di:waypoint x="1550" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f13" bpmnElement="f13">
+        <di:waypoint x="1660" y="805" />
+        <di:waypoint x="1700" y="805" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f14" bpmnElement="f14">
+        <di:waypoint x="1920" y="805" />
+        <di:waypoint x="2000" y="805" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

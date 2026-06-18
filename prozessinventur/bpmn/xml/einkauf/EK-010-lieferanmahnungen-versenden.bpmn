@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_010" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_010" name="Lieferanmahnungen versenden" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_010">
+      <lane id="Lane_Einkaeuferin_Lieferanmahnungen" name="Einkaeuferin Lieferanmahnungen">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>gw4</flowNodeRef>
+        <flowNodeRef>t7</flowNodeRef>
+        <flowNodeRef>end_none</flowNodeRef>
+        <flowNodeRef>end_ek008a</flowNodeRef>
+        <flowNodeRef>end_phone</flowNodeRef>
+      </lane>
+      <lane id="Lane_Verantwortlicher_Einkaeufer" name="Verantwortlicher Einkaeufer">
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>gw5</flowNodeRef>
+        <flowNodeRef>t9</flowNodeRef>
+        <flowNodeRef>t10</flowNodeRef>
+        <flowNodeRef>t11</flowNodeRef>
+        <flowNodeRef>t12</flowNodeRef>
+        <flowNodeRef>t13</flowNodeRef>
+        <flowNodeRef>end_fm</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Lieferanmahnung pruefen">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-001</documentation>
+    </startEvent>
+    <userTask id="t1" name="Lieferanmahnroutine manuell starten">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-001</documentation>
+    </userTask>
+    <serviceTask id="t2" name="Ueberfaellige Bestellungen finden">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-002</documentation>
+    </serviceTask>
+    <exclusiveGateway id="gw1" name="Ueberfaellige Bestellungen vorhanden?">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-002</documentation>
+    </exclusiveGateway>
+    <sendTask id="t3" name="Lieferanmahnungen senden">
+      <incoming>f4</incoming>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-003</documentation>
+    </sendTask>
+    <exclusiveGateway id="gw2" name="Lieferant antwortet?">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <outgoing>f9</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-004, REG-EK-010-005</documentation>
+    </exclusiveGateway>
+    <userTask id="t4" name="Neuen Termin an EK-008 uebergeben">
+      <incoming>f7</incoming>
+      <incoming>f11</incoming>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-004</documentation>
+    </userTask>
+    <sendTask id="t5" name="Weitere Lieferanmahnung senden">
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-005</documentation>
+    </sendTask>
+    <exclusiveGateway id="gw3" name="Lieferant antwortet nach weiterer Anmahnung?">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+      <outgoing>f12</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-004, REG-EK-010-006</documentation>
+    </exclusiveGateway>
+    <userTask id="t6" name="Lieferant anrufen">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-006</documentation>
+    </userTask>
+    <exclusiveGateway id="gw4" name="Artikel ueberfaellig?">
+      <incoming>f13</incoming>
+      <outgoing>f14</outgoing>
+      <outgoing>f16</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-007, REG-EK-010-008</documentation>
+    </exclusiveGateway>
+    <userTask id="t7" name="An Fehlteileprozess uebergeben">
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-007</documentation>
+    </userTask>
+    <userTask id="t8" name="Massnahme entscheiden">
+      <incoming>f15</incoming>
+      <outgoing>f17</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-009</documentation>
+    </userTask>
+    <exclusiveGateway id="gw5" name="Welche Massnahme?">
+      <incoming>f17</incoming>
+      <outgoing>f18</outgoing>
+      <outgoing>f20</outgoing>
+      <outgoing>f22</outgoing>
+      <outgoing>f24</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-009, REG-EK-010-010, REG-EK-010-011, REG-EK-010-012, REG-EK-010-013</documentation>
+    </exclusiveGateway>
+    <userTask id="t9" name="Storno und Bestellung woanders">
+      <incoming>f18</incoming>
+      <outgoing>f19</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-010</documentation>
+    </userTask>
+    <userTask id="t10" name="Zusatzbestellung Fehlmenge">
+      <incoming>f20</incoming>
+      <outgoing>f21</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-011</documentation>
+    </userTask>
+    <userTask id="t11" name="Fertigungsauftrag verschieben">
+      <incoming>f22</incoming>
+      <outgoing>f23</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-012</documentation>
+    </userTask>
+    <userTask id="t12" name="Verkaufsauftrag verschieben">
+      <incoming>f24</incoming>
+      <outgoing>f25</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-013</documentation>
+    </userTask>
+    <userTask id="t13" name="Fehlteilemanagement aktualisieren">
+      <incoming>f19</incoming>
+      <incoming>f21</incoming>
+      <incoming>f23</incoming>
+      <incoming>f25</incoming>
+      <outgoing>f26</outgoing>
+      <documentation>Regel-Refs: REG-EK-010-014</documentation>
+    </userTask>
+    <endEvent id="end_none" name="Keine Lieferanmahnung erforderlich">
+      <incoming>f5</incoming>
+      <documentation>Regel-Refs: REG-EK-010-002</documentation>
+    </endEvent>
+    <endEvent id="end_ek008a" name="Terminpflege in EK-008">
+      <incoming>f8</incoming>
+      <documentation>Regel-Refs: REG-EK-010-004</documentation>
+    </endEvent>
+    <endEvent id="end_phone" name="Lieferant angerufen">
+      <incoming>f16</incoming>
+      <documentation>Regel-Refs: REG-EK-010-006</documentation>
+    </endEvent>
+    <endEvent id="end_fm" name="Fehlteilemanagement aktualisiert">
+      <incoming>f26</incoming>
+      <documentation>Regel-Refs: REG-EK-010-014</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="gw1" />
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="t3" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">ueberfaellige Bestellung vorhanden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="gw1" targetRef="end_none" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine ueberfaellige Bestellung</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="t3" targetRef="gw2" />
+    <sequenceFlow id="f7" sourceRef="gw2" targetRef="t4" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">neuer Liefertermin geht ein</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="t4" targetRef="end_ek008a" />
+    <sequenceFlow id="f9" sourceRef="gw2" targetRef="t5" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant antwortet nicht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="t5" targetRef="gw3" />
+    <sequenceFlow id="f11" sourceRef="gw3" targetRef="t4" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">neuer Liefertermin geht ein</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f12" sourceRef="gw3" targetRef="t6" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant antwortet weiter nicht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f13" sourceRef="t6" targetRef="gw4" />
+    <sequenceFlow id="f14" sourceRef="gw4" targetRef="t7" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Artikel ist ueberfaellig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="t7" targetRef="t8">
+      <conditionExpression xsi:type="tFormalExpression">Uebergabe an Fehlteileprozess erfolgt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f16" sourceRef="gw4" targetRef="end_phone" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Artikel nicht ueberfaellig; bei Fehlteil ggf. Liefertermin vorziehen in EK-021</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f17" sourceRef="t8" targetRef="gw5">
+      <conditionExpression xsi:type="tFormalExpression">Massnahmeentscheidung liegt vor</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f18" sourceRef="gw5" targetRef="t9" name="Storno/Neubestellung">
+      <conditionExpression xsi:type="tFormalExpression">Bestellung stornieren und woanders bestellen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f19" sourceRef="t9" targetRef="t13">
+      <conditionExpression xsi:type="tFormalExpression">Storno / Neubestellung beeinflusst Fehlteilemanagement</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f20" sourceRef="gw5" targetRef="t10" name="Zusatzbestellung">
+      <conditionExpression xsi:type="tFormalExpression">eventuelle Fehlmenge zusaetzlich bestellen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f21" sourceRef="t10" targetRef="t13">
+      <conditionExpression xsi:type="tFormalExpression">Zusatzbestellung beeinflusst Fehlteilemanagement</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f22" sourceRef="gw5" targetRef="t11" name="FA verschieben">
+      <conditionExpression xsi:type="tFormalExpression">Fertigungsauftrag verschieben</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f23" sourceRef="t11" targetRef="t13">
+      <conditionExpression xsi:type="tFormalExpression">FA-Verschiebung beeinflusst Fehlteilemanagement</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f24" sourceRef="gw5" targetRef="t12" name="VA verschieben">
+      <conditionExpression xsi:type="tFormalExpression">Verkaufsauftrag verschieben</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f25" sourceRef="t12" targetRef="t13">
+      <conditionExpression xsi:type="tFormalExpression">VA-Verschiebung beeinflusst Fehlteilemanagement</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f26" sourceRef="t13" targetRef="end_fm">
+      <conditionExpression xsi:type="tFormalExpression">Fehlteilemanagement aktualisiert</conditionExpression>
+    </sequenceFlow>
+  </process>
+</definitions>

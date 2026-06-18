@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_012" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_012" name="Fehlteileliste erstellen und Fehlteile-Meeting durchfuehren" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_012">
+      <lane id="Lane_Einkaeuferin" name="Einkaeuferin">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+      </lane>
+      <lane id="Lane_Fehlteilemeeting_Leitungskreis" name="Fehlteilemeeting Leitungskreis">
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+      <lane id="Lane_Einkaeuferin_Einkauf" name="Einkaeuferin / Einkauf">
+        <flowNodeRef>t5</flowNodeRef>
+      </lane>
+      <lane id="Lane_Materialwirtschaft_System" name="Materialwirtschaft / System">
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>end_storno</flowNodeRef>
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>end_zusatz</flowNodeRef>
+      </lane>
+      <lane id="Lane_Einkaufsleiter" name="Einkaufsleiter">
+        <flowNodeRef>t7</flowNodeRef>
+      </lane>
+      <lane id="Lane_Produktion_Projektleitung" name="Produktion / Projektleitung">
+        <flowNodeRef>t9</flowNodeRef>
+        <flowNodeRef>t10</flowNodeRef>
+        <flowNodeRef>t11</flowNodeRef>
+        <flowNodeRef>end_shift</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Woechentlicher Fehlteilezyklus startet">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-001</documentation>
+    </startEvent>
+    <userTask id="t1" name="Fehlteileliste aktualisieren">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-001</documentation>
+    </userTask>
+    <userTask id="t2" name="EK-010-Massnahmen beruecksichtigen">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-002</documentation>
+    </userTask>
+    <userTask id="t3" name="Reservierungswirkung beruecksichtigen">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-004</documentation>
+    </userTask>
+    <userTask id="t4" name="Fehlteile im Meeting bewerten">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-003</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Welche Massnahme ist erforderlich?">
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+      <outgoing>f9</outgoing>
+      <outgoing>f12</outgoing>
+      <outgoing>f16</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-003</documentation>
+    </exclusiveGateway>
+    <userTask id="t5" name="Storno und Neubestellung anstossen">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-005, REG-EK-012-006</documentation>
+    </userTask>
+    <serviceTask id="t6" name="Reservierungslauf kann neu reservieren">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-006</documentation>
+    </serviceTask>
+    <endEvent id="end_storno" name="Reservierung neu moeglich">
+      <incoming>f8</incoming>
+      <documentation>Regel-Refs: REG-EK-012-006</documentation>
+    </endEvent>
+    <userTask id="t7" name="Zusatzbestellung durchfuehren">
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-006, REG-EK-012-008</documentation>
+    </userTask>
+    <serviceTask id="t8" name="Reservierungslauf kann Zusatzmenge reservieren">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-006</documentation>
+    </serviceTask>
+    <endEvent id="end_zusatz" name="Zusatzmenge reservierbar">
+      <incoming>f11</incoming>
+      <documentation>Regel-Refs: REG-EK-012-006</documentation>
+    </endEvent>
+    <userTask id="t9" name="Verschiebung versuchen">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-007</documentation>
+    </userTask>
+    <userTask id="t10" name="Reservierungsposten stornieren">
+      <incoming>f13</incoming>
+      <outgoing>f14</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-005, REG-EK-012-007</documentation>
+    </userTask>
+    <userTask id="t11" name="Verschiebung fortsetzen">
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+      <documentation>Regel-Refs: REG-EK-012-007</documentation>
+    </userTask>
+    <endEvent id="end_shift" name="Verschiebung fortsetzbar">
+      <incoming>f15</incoming>
+      <documentation>Regel-Refs: REG-EK-012-007</documentation>
+    </endEvent>
+    <endEvent id="end_ok" name="Massnahmenstand aktualisiert">
+      <incoming>f16</incoming>
+      <documentation>Regel-Refs: REG-EK-012-003</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" name="Start">
+      <conditionExpression xsi:type="tFormalExpression">woechentlicher Zyklus beginnt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" name="Liste bereit">
+      <conditionExpression xsi:type="tFormalExpression">Fehlteileliste aktualisiert</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="t3" name="Massnahmen bekannt">
+      <conditionExpression xsi:type="tFormalExpression">EK-010-Massnahmenstand liegt vor</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f4" sourceRef="t3" targetRef="t4" name="Reservierungswirkung sichtbar">
+      <conditionExpression xsi:type="tFormalExpression">Reservierungslage bewertet</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="t4" targetRef="gw1" name="Bewertung abgeschlossen">
+      <conditionExpression xsi:type="tFormalExpression">Fehlteilelage bewertet</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="gw1" targetRef="t5" name="Storno und Neubestellung">
+      <conditionExpression xsi:type="tFormalExpression">Bestellung soll storniert und neu bestellt werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="t5" targetRef="t6" name="Neubestellung angestossen">
+      <conditionExpression xsi:type="tFormalExpression">neue Versorgungslage entsteht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="t6" targetRef="end_storno" name="Wiederreservierung moeglich">
+      <conditionExpression xsi:type="tFormalExpression">Reservierungslauf kann reservieren</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="gw1" targetRef="t7" name="Zusatzbestellung">
+      <conditionExpression xsi:type="tFormalExpression">Fehlmenge soll zusaetzlich bestellt werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="t7" targetRef="t8" name="Zusatzbestellung angestossen">
+      <conditionExpression xsi:type="tFormalExpression">zusaetzliche Versorgungslage entsteht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="t8" targetRef="end_zusatz" name="Zusatzmenge reservierbar">
+      <conditionExpression xsi:type="tFormalExpression">Reservierungslauf kann Zusatzmenge reservieren</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f12" sourceRef="gw1" targetRef="t9" name="FA/VA verschieben">
+      <conditionExpression xsi:type="tFormalExpression">Fertigungsauftrag oder Verkaufsauftrag soll verschoben werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f13" sourceRef="t9" targetRef="t10" name="Reservierungsposten vorhanden">
+      <conditionExpression xsi:type="tFormalExpression">Verschiebung meldet vorhandene Reservierungsposten</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14" sourceRef="t10" targetRef="t11" name="Reservierungsposten storniert">
+      <conditionExpression xsi:type="tFormalExpression">Reservierung wurde sofort geloescht</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="t11" targetRef="end_shift" name="Verschiebung fortsetzbar">
+      <conditionExpression xsi:type="tFormalExpression">Auftrag kann verschoben werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f16" sourceRef="gw1" targetRef="end_ok" name="kein weiterer Handlungsbedarf">
+      <conditionExpression xsi:type="tFormalExpression">Massnahmenstand nur aktualisieren</conditionExpression>
+    </sequenceFlow>
+  </process>
+</definitions>

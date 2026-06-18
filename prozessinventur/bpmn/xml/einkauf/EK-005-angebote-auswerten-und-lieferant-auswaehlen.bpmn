@@ -1,0 +1,180 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_005" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_005" name="Angebote auswerten und Lieferant auswaehlen" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_005">
+      <lane id="Lane_Einkaeufer" name="Einkaeufer">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t0</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>gw1b</flowNodeRef>
+        <flowNodeRef>t1b</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>gw4</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>gw5</flowNodeRef>
+        <flowNodeRef>t7</flowNodeRef>
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+        <flowNodeRef>end_wait</flowNodeRef>
+        <flowNodeRef>end_reminder</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Bestellvorschlagsposition auswerten">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-001</documentation>
+    </startEvent>
+    <userTask id="t0" name="Feld Menge in Anfrage pruefen">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-001</documentation>
+    </userTask>
+    <userTask id="t1" name="Drilldown offene Anfragen pruefen">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-001</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Fehlen relevante Angebote?">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-001</documentation>
+    </exclusiveGateway>
+    <exclusiveGateway id="gw1b" name="Auf fehlende Angebote warten?">
+      <incoming>f4</incoming>
+      <outgoing>f5a</outgoing>
+      <outgoing>f5b</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-009</documentation>
+    </exclusiveGateway>
+    <userTask id="t1b" name="Angebote in Navision pruefen">
+      <incoming>f5</incoming>
+      <outgoing>f5c</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-002</documentation>
+    </userTask>
+    <userTask id="t2" name="Systemvorschlag sichten">
+      <incoming>f5c</incoming>
+      <outgoing>f5d</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-002</documentation>
+    </userTask>
+    <userTask id="t3" name="Preisauffaelligkeit bewerten">
+      <incoming>f5d</incoming>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-003</documentation>
+    </userTask>
+    <exclusiveGateway id="gw2" name="Preis auffaellig teuer?">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-003</documentation>
+    </exclusiveGateway>
+    <exclusiveGateway id="gw3" name="Nachverhandlung sinnvoll?">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-004</documentation>
+    </exclusiveGateway>
+    <userTask id="t4" name="Nachverhandlung fuehren">
+      <incoming>f9</incoming>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-004</documentation>
+    </userTask>
+    <userTask id="t5" name="Nachverhandlungsergebnis eintragen">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-005</documentation>
+    </userTask>
+    <exclusiveGateway id="gw4" name="Vom Systemvorschlag abweichen?">
+      <incoming>f7</incoming>
+      <incoming>f10</incoming>
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <outgoing>f14</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-006</documentation>
+    </exclusiveGateway>
+    <userTask id="t6" name="Lieferantenentscheidung treffen">
+      <incoming>f13</incoming>
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-006</documentation>
+    </userTask>
+    <exclusiveGateway id="gw5" name="Menge splitten?">
+      <incoming>f15</incoming>
+      <outgoing>f16</outgoing>
+      <outgoing>f17</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-007</documentation>
+    </exclusiveGateway>
+    <userTask id="t7" name="Split auf Teilmengen festlegen">
+      <incoming>f17</incoming>
+      <outgoing>f18</outgoing>
+      <documentation>Regel-Refs: REG-EK-005-007</documentation>
+    </userTask>
+    <sendTask id="t8" name="Entscheidung fuer Bestellung bereitstellen">
+      <incoming>f16</incoming>
+      <incoming>f18</incoming>
+      <outgoing>f19</outgoing>
+    </sendTask>
+    <endEvent id="end_ok" name="Lieferant und Menge festgelegt">
+      <incoming>f19</incoming>
+    </endEvent>
+    <endEvent id="end_wait" name="Auf Angebot warten">
+      <incoming>f5a</incoming>
+      <documentation>Regel-Refs: REG-EK-005-009</documentation>
+    </endEvent>
+    <endEvent id="end_reminder" name="Angebots-Anmahnung erforderlich">
+      <incoming>f5b</incoming>
+      <documentation>Regel-Refs: REG-EK-005-009</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t0" />
+    <sequenceFlow id="f2" sourceRef="t0" targetRef="t1" />
+    <sequenceFlow id="f3" sourceRef="t1" targetRef="gw1" />
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="gw1b" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">relevante Angebote fehlen noch</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="gw1" targetRef="t1b" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine relevanten Angebote fehlen bzw. ausreichende Angebote liegen vor</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5a" sourceRef="gw1b" targetRef="end_wait" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">auf fehlendes Angebot warten</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5b" sourceRef="gw1b" targetRef="end_reminder" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">fehlendes Angebot anmahnen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5c" sourceRef="t1b" targetRef="t2" />
+    <sequenceFlow id="f5d" sourceRef="t2" targetRef="t3" />
+    <sequenceFlow id="f6" sourceRef="t3" targetRef="gw2" />
+    <sequenceFlow id="f7" sourceRef="gw2" targetRef="gw4" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Preis nicht auffaellig teuer</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="gw2" targetRef="gw3" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Preis auffaellig teuer</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="gw3" targetRef="t4" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Nachverhandlung sinnvoll</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="gw3" targetRef="gw4" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine Nachverhandlung</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="t4" targetRef="t5" />
+    <sequenceFlow id="f12" sourceRef="t5" targetRef="gw4" />
+    <sequenceFlow id="f13" sourceRef="gw4" targetRef="t6" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Systemvorschlag wird verwendet</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f14" sourceRef="gw4" targetRef="t6" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">manuelle Abweichung vom Systemvorschlag</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f15" sourceRef="t6" targetRef="gw5" />
+    <sequenceFlow id="f16" sourceRef="gw5" targetRef="t8" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">ein Lieferant</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f17" sourceRef="gw5" targetRef="t7" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Menge wird geteilt</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f18" sourceRef="t7" targetRef="t8" />
+    <sequenceFlow id="f19" sourceRef="t8" targetRef="end_ok" />
+  </process>
+</definitions>

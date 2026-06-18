@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_007" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_007" name="Sonderbestellung durchfuehren" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_007">
+      <lane id="Lane_Einkaeuferin_Sonderbestellungen" name="Einkaeuferin Sonderbestellungen">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>end_clarify</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>t7</flowNodeRef>
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>t9</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Genehmigte CWA-Bedarfsmeldung liegt vor">
+      <outgoing>f1</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-001</documentation>
+    </startEvent>
+    <userTask id="t1" name="CWA-Bedarfsmeldung sichten">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-001</documentation>
+    </userTask>
+    <userTask id="t2" name="Bestellfaehigkeit pruefen">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-002</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Bedarfsmeldung bestellfaehig?">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-002, REG-EK-007-003</documentation>
+    </exclusiveGateway>
+    <userTask id="t3" name="CWA-Vorgang abbrechen und beenden">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-003</documentation>
+    </userTask>
+    <endEvent id="end_clarify" name="Vorgang beendet - Artikel neu beantragen">
+      <incoming>f5</incoming>
+      <documentation>Regel-Refs: REG-EK-007-003</documentation>
+    </endEvent>
+    <userTask id="t4" name="Lieferant pruefen">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-004</documentation>
+    </userTask>
+    <exclusiveGateway id="gw2" name="Lieferant verwendbar?">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-004</documentation>
+    </exclusiveGateway>
+    <userTask id="t5" name="Lieferant anlegen">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-004</documentation>
+    </userTask>
+    <userTask id="t6" name="Sonderbestellung in Navision anlegen">
+      <incoming>f9</incoming>
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-005</documentation>
+    </userTask>
+    <userTask id="t7" name="CWA-Daten nach Navision uebertragen">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-006</documentation>
+    </userTask>
+    <sendTask id="t8" name="Sonderbestellung senden">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-007</documentation>
+    </sendTask>
+    <userTask id="t9" name="CWA-Workflow beenden">
+      <incoming>f13</incoming>
+      <outgoing>f14</outgoing>
+      <documentation>Regel-Refs: REG-EK-007-008</documentation>
+    </userTask>
+    <endEvent id="end_ok" name="Sonderbestellung versendet und CWA beendet">
+      <incoming>f14</incoming>
+      <documentation>Regel-Refs: REG-EK-007-008</documentation>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="gw1" />
+    <sequenceFlow id="f4" sourceRef="gw1" targetRef="t3" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Angaben fehlen oder sind nicht bestellfaehig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f5" sourceRef="t3" targetRef="end_clarify" />
+    <sequenceFlow id="f6" sourceRef="gw1" targetRef="t4" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Bedarfsmeldung ist bestellfaehig</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="t4" targetRef="gw2" />
+    <sequenceFlow id="f8" sourceRef="gw2" targetRef="t5" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant nicht vorhanden oder nicht verwendbar</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="t5" targetRef="t6">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant angelegt und verwendbar</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="gw2" targetRef="t6" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Lieferant verwendbar</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f11" sourceRef="t6" targetRef="t7" />
+    <sequenceFlow id="f12" sourceRef="t7" targetRef="t8" />
+    <sequenceFlow id="f13" sourceRef="t8" targetRef="t9" />
+    <sequenceFlow id="f14" sourceRef="t9" targetRef="end_ok" />
+  </process>
+</definitions>

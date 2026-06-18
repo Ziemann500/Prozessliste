@@ -20,14 +20,14 @@
 |---|---|---|---|---|
 
 ## Wichtige Schnittstellen
-- Einkauf:
+- Einkauf: Broker-Beschaffung bei Elektronik (EK-033) -> Brokerteile muessen vor Einlagerung zur Entwicklungspruefung
 - Lieferanten / Spediteure:
 - Interne Bedarfsträger:
 - Produktion / Projekt / Service:
-- Sonstige:
+- Sonstige: Entwicklung als Pruefstelle fuer Brokerteile vor Einlagerung
 
 ## Noch offene Inventurlücken
-- tbd
+- Wareneingang Sonderpfad Brokerteile: Brokerteile werden vor Einlagerung von der Entwicklung geprueft. Prozess noch im Lagerinterview zu klaeren.
 
 ## Nächste sinnvolle Einstiegsfragen
 - Wie läuft ein Wareneingang von Ankunft bis Buchung?

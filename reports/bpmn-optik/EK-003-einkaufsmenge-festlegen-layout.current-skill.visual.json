@@ -1,0 +1,31 @@
+{
+  "score": 9.85,
+  "quality_gate_score": 9.5,
+  "passed_quality_gate": true,
+  "passed_8_gate": true,
+  "hard_caps": [],
+  "summary": {
+    "element_count": 61,
+    "shape_count": 14,
+    "main_shape_count": 12,
+    "edge_count": 14,
+    "canvas_width": 1984.0,
+    "canvas_height": 400.0,
+    "estimated_density": 0.193,
+    "issue_count": 1,
+    "error_count": 0,
+    "warning_count": 1
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "tight_spacing",
+      "message": "Elemente t6 und t7 stehen sehr eng beieinander (Abstand ca. 20 px).",
+      "elements": [
+        "t6",
+        "t7"
+      ],
+      "penalty": 0.15
+    }
+  ]
+}

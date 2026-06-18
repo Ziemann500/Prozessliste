@@ -1,0 +1,193 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_MW_001" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_MW_001" name="Planungslauf durchfuehren" isExecutable="false">
+    <laneSet id="LaneSet_Process_MW_001">
+      <lane id="Lane_Materialwirtschaft" name="Materialwirtschaft">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+      <lane id="Lane_Einkaufsleiter_Leiter_Projektierung" name="Einkaufsleiter / Leiter Projektierung">
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>t7</flowNodeRef>
+      </lane>
+      <lane id="Lane_ERP_Verantwortlicher" name="ERP-Verantwortlicher">
+        <flowNodeRef>t8</flowNodeRef>
+        <flowNodeRef>end_error</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Nachtlicher Planungslauf ist faellig">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <serviceTask id="t1" name="Planungslauf automatisch starten">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+    </serviceTask>
+    <serviceTask id="t2" name="Eingabedaten auswerten">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+    </serviceTask>
+    <businessRuleTask id="t3" name="Bedarf stueckgenau berechnen">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-MW-001-001</documentation>
+    </businessRuleTask>
+    <exclusiveGateway id="gw1" name="Lauf erfolgreich?">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <outgoing>f8</outgoing>
+    </exclusiveGateway>
+    <serviceTask id="t4" name="Bedarfsspalten bereitstellen">
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-MW-001-002</documentation>
+    </serviceTask>
+    <sendTask id="t5" name="Bedarfsergebnis an EK-001 uebergeben">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+    </sendTask>
+    <endEvent id="end_ok" name="Bedarfsergebnis ist verfuegbar">
+      <incoming>f7</incoming>
+    </endEvent>
+    <userTask id="t6" name="Laufstatus kontrollieren">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+    </userTask>
+    <userTask id="t7" name="ERP-Verantwortlichen informieren">
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+    </userTask>
+    <manualTask id="t8" name="Stoerung klaeren oder Wiederanlauf vorbereiten">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+    </manualTask>
+    <endEvent id="end_error" name="Stoerung ist eskaliert">
+      <incoming>f11</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="t3" />
+    <sequenceFlow id="f4" sourceRef="t3" targetRef="gw1" />
+    <sequenceFlow id="f5" sourceRef="gw1" targetRef="t4" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Planungslauf ist erfolgreich durchgelaufen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="t4" targetRef="t5" />
+    <sequenceFlow id="f7" sourceRef="t5" targetRef="end_ok" />
+    <sequenceFlow id="f8" sourceRef="gw1" targetRef="t6" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Planungslauf ist fehlgeschlagen oder nicht gelaufen</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f9" sourceRef="t6" targetRef="t7" />
+    <sequenceFlow id="f10" sourceRef="t7" targetRef="t8" />
+    <sequenceFlow id="f11" sourceRef="t8" targetRef="end_error" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_MW_001">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_MW_001" bpmnElement="Process_MW_001">
+      <bpmndi:BPMNShape id="Shape_Lane_Materialwirtschaft" bpmnElement="Lane_Materialwirtschaft" isHorizontal="true">
+        <dc:Bounds x="10" y="60" width="2204" height="610" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Einkaufsleiter_Leiter_Projektierung" bpmnElement="Lane_Einkaufsleiter_Leiter_Projektierung" isHorizontal="true">
+        <dc:Bounds x="10" y="60" width="2204" height="610" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_ERP_Verantwortlicher" bpmnElement="Lane_ERP_Verantwortlicher" isHorizontal="true">
+        <dc:Bounds x="10" y="60" width="2204" height="610" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="start">
+        <dc:Bounds x="80" y="238" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="15" y="290" width="170" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t1" bpmnElement="t1">
+        <dc:Bounds x="240" y="210" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t2" bpmnElement="t2">
+        <dc:Bounds x="520" y="210" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t3" bpmnElement="t3">
+        <dc:Bounds x="800" y="210" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_gw1" bpmnElement="gw1">
+        <dc:Bounds x="1080" y="225" width="60" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="980" y="295" width="230" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t4" bpmnElement="t4">
+        <dc:Bounds x="1240" y="130" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t5" bpmnElement="t5">
+        <dc:Bounds x="1520" y="130" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_ok" bpmnElement="end_ok">
+        <dc:Bounds x="1800" y="153" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1725" y="205" width="190" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t6" bpmnElement="t6">
+        <dc:Bounds x="1240" y="490" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t7" bpmnElement="t7">
+        <dc:Bounds x="1520" y="490" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_t8" bpmnElement="t8">
+        <dc:Bounds x="1800" y="490" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end_error" bpmnElement="end_error">
+        <dc:Bounds x="2080" y="513" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1990" y="565" width="190" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_f1" bpmnElement="f1">
+        <di:waypoint x="124" y="260" />
+        <di:waypoint x="240" y="257" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f2" bpmnElement="f2">
+        <di:waypoint x="460" y="255" />
+        <di:waypoint x="520" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f3" bpmnElement="f3">
+        <di:waypoint x="740" y="255" />
+        <di:waypoint x="800" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4" bpmnElement="f4">
+        <di:waypoint x="1020" y="255" />
+        <di:waypoint x="1080" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5" bpmnElement="f5">
+        <di:waypoint x="1132" y="248" />
+        <di:waypoint x="1240" y="212" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f6" bpmnElement="f6">
+        <di:waypoint x="1460" y="175" />
+        <di:waypoint x="1520" y="175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f7" bpmnElement="f7">
+        <di:waypoint x="1740" y="175" />
+        <di:waypoint x="1800" y="175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f8" bpmnElement="f8">
+        <di:waypoint x="1124" y="271" />
+        <di:waypoint x="1311" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f9" bpmnElement="f9">
+        <di:waypoint x="1460" y="535" />
+        <di:waypoint x="1520" y="535" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f10" bpmnElement="f10">
+        <di:waypoint x="1740" y="535" />
+        <di:waypoint x="1800" y="535" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f11" bpmnElement="f11">
+        <di:waypoint x="2020" y="535" />
+        <di:waypoint x="2080" y="535" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

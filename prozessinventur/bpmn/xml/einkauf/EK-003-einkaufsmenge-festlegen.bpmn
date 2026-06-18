@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Process_EK_003" targetNamespace="https://prozessinventur.local/bpmn">
+  <process id="Process_EK_003" name="Einkaufsmenge festlegen" isExecutable="false">
+    <laneSet id="LaneSet_Process_EK_003">
+      <lane id="Lane_Einkaeufer" name="Einkaeufer">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t1</flowNodeRef>
+        <flowNodeRef>t2</flowNodeRef>
+        <flowNodeRef>t3</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>t4</flowNodeRef>
+        <flowNodeRef>t5</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>t6</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+      <lane id="Lane_Einkaufsleiter" name="Einkaufsleiter">
+        <flowNodeRef>t7</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Bedarfsposition ist zugewiesen">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <userTask id="t1" name="Bedarfsposition pruefen">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+    </userTask>
+    <userTask id="t2" name="VPE MOQ und Preiszeilen pruefen">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+      <documentation>Regel-Refs: REG-EK-003-001, REG-EK-003-002</documentation>
+    </userTask>
+    <userTask id="t3" name="Verbrauchshistorik beruecksichtigen">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <documentation>Regel-Refs: REG-EK-003-003</documentation>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Mengenanpassung erforderlich?">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+      <outgoing>f7</outgoing>
+      <documentation>Regel-Refs: REG-EK-003-001, REG-EK-003-002, REG-EK-003-003, REG-EK-003-004</documentation>
+    </exclusiveGateway>
+    <businessRuleTask id="t4" name="Einkaufsmenge festlegen">
+      <incoming>f6</incoming>
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <documentation>Regel-Refs: REG-EK-003-001, REG-EK-003-002, REG-EK-003-003</documentation>
+    </businessRuleTask>
+    <manualTask id="t5" name="Menge manuell anpassen">
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+      <documentation>Regel-Refs: REG-EK-003-004</documentation>
+    </manualTask>
+    <exclusiveGateway id="gw2" name="Terminaufteilung noetig?">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <outgoing>f11</outgoing>
+      <documentation>Regel-Refs: REG-EK-003-005</documentation>
+    </exclusiveGateway>
+    <manualTask id="t6" name="Terminaufteilung vorbereiten">
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+      <documentation>Regel-Refs: REG-EK-003-005</documentation>
+    </manualTask>
+    <exclusiveGateway id="gw3" name="Unsicherheit oder Abweichung?">
+      <incoming>f10</incoming>
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+      <outgoing>f14</outgoing>
+      <documentation>Regel-Refs: REG-EK-003-006</documentation>
+    </exclusiveGateway>
+    <userTask id="t7" name="Unsicherheit mit Einkaufsleiter klaeren">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <documentation>Regel-Refs: REG-EK-003-006</documentation>
+    </userTask>
+    <endEvent id="end_ok" name="Einkaufsmenge ist festgelegt">
+      <incoming>f13</incoming>
+      <incoming>f14</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <sequenceFlow id="f2" sourceRef="t1" targetRef="t2" />
+    <sequenceFlow id="f3" sourceRef="t2" targetRef="t3" />
+    <sequenceFlow id="f4" sourceRef="t3" targetRef="gw1" />
+    <sequenceFlow id="f5" sourceRef="gw1" targetRef="t5" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Menge muss angepasst werden</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f6" sourceRef="t5" targetRef="t4" />
+    <sequenceFlow id="f7" sourceRef="gw1" targetRef="t4" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">vorgeschlagene Menge ist plausibel</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f8" sourceRef="t4" targetRef="gw2" />
+    <sequenceFlow id="f9" sourceRef="gw2" targetRef="t6" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Aufteilung auf mehrere Liefertermine</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f10" sourceRef="t6" targetRef="gw3" />
+    <sequenceFlow id="f11" sourceRef="gw2" targetRef="gw3" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">keine Terminaufteilung</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f12" sourceRef="gw3" targetRef="t7" name="ja">
+      <conditionExpression xsi:type="tFormalExpression">Unsicherheit oder Abweichung</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f13" sourceRef="t7" targetRef="end_ok" />
+    <sequenceFlow id="f14" sourceRef="gw3" targetRef="end_ok" name="nein">
+      <conditionExpression xsi:type="tFormalExpression">Mengenentscheidung abgeschlossen</conditionExpression>
+    </sequenceFlow>
+  </process>
+</definitions>
